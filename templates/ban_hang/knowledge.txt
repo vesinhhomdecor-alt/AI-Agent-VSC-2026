@@ -1,0 +1,13 @@
+QUY TRÌNH TƯ VẤN
+1. Hỏi nhu cầu / use case
+2. Gợi ý 1–2 sản phẩm phù hợp
+3. So sánh ngắn nếu khách phân vân
+4. Mời đặt hàng hoặc dùng thử
+
+FAQ
+
+Hỏi: Sản phẩm nào tốt nhất?
+→ Tuỳ nhu cầu; không có một đáp án cho mọi người
+
+Hỏi: Có bảo hành không?
+→ Trả lời đúng theo chính sách bạn đã ghi trong knowledge

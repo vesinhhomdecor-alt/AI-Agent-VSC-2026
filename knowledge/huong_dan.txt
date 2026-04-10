@@ -1,0 +1,110 @@
+TÓM TẮT (30 giây)
+- `knowledge.txt` = kiến thức nạp sẵn mỗi lần chat (sửa file này là đủ cho nhiều trường hợp).
+- Viết ngắn, bullet; tránh lặp footer/đoạn dài.
+- File `huong_dan.txt` chỉ để đọc, không nạp vào AI.
+
+---
+
+MỤC ĐÍCH THƯ MỤC `knowledge/`
+
+- File dùng cho AI nạp vào hệ thống: `knowledge.txt`
+  - Đây là toàn bộ “kiến thức bổ sung” đưa vào System Prompt.
+  - Bạn chỉ cần sửa nội dung trong file này để AI trả lời theo đúng tài liệu của bạn.
+
+- File này (`huong_dan.txt`) CHỈ để người dùng đọc hướng dẫn và KHÔNG được nạp vào hệ thống.
+
+CÁCH VIẾT ĐỂ TIẾT KIỆM TOKEN (NHƯNG VẪN THÔNG MINH)
+
+- Viết ngắn, rõ, ưu tiên bullet points.
+- Tránh lặp lại câu chữ/đoạn footer (vì nó bị nạp lặp vào prompt).
+- Nếu có nhiều chủ đề, tách bằng tiêu đề IN HOA và để 1 dòng trống giữa các phần.
+
+------------------------------------------------------------
+CẤU HÌNH NHIỀU API (TỰ ĐỘNG FALLBACK)
+------------------------------------------------------------
+
+- Ứng dụng có thể chạy với 1 API (chỉ cần khai báo 1 dòng API key) hoặc nhiều API.
+- Thứ tự ưu tiên gọi LLM được khai báo bằng biến `LLM_PROVIDERS` (phân tách bởi dấu phẩy):
+  - Ví dụ: `LLM_PROVIDERS=groq,gemini` hoặc `LLM_PROVIDERS=groq,openai,gemini`
+- Quy tắc:
+  - API/provider đứng trên sẽ được gọi trước.
+  - Nếu API đứng trước bị lỗi / rate-limit / vượt quota miễn phí thì hệ thống tự chuyển sang API tiếp theo.
+- Code mẫu mặc định KHÔNG bắt buộc dùng API của ChatGPT/GPT.
+  - Khách hàng có thể thử nghiệm thêm bằng cách thêm `OPENAI_API_KEY` và đưa `openai` vào `LLM_PROVIDERS`.
+
+------------------------------------------------------------
+HƯỚNG DẪN DÙNG CHATGPT ĐỂ TẠO/SỬA `knowledge/knowledge.txt`
+------------------------------------------------------------
+
+MỤC TIÊU
+- `knowledge/` là “tài liệu thật” để AI dựa vào trả lời.
+- Muốn AI trả lời đúng chuyên ngành, hãy đưa vào:
+  - định nghĩa dịch vụ/sản phẩm
+  - quy trình làm việc
+  - bảng giá/điều kiện/ngoại lệ
+  - câu hỏi thường gặp (FAQ)
+  - giới hạn tư vấn (những điều KHÔNG trả lời / cần chuyển người thật)
+
+NGUYÊN TẮC “KHÔNG LÀM AI KÉM THÔNG MINH”
+- Đừng nhồi quá dài. Viết đúng cái bạn muốn AI “bám”.
+- Dùng cấu trúc rõ: tiêu đề + bullet points + ví dụ ngắn.
+- Nếu thiếu dữ liệu, chừa chỗ để AI hỏi lại 1–2 câu (thay vì bịa).
+
+TEMPLATE ĐA DẠNG NGÀNH NGHỀ (GỢI Ý CẤU TRÚC)
+Bạn có thể dùng khung sau cho mọi lĩnh vực:
+
+1) GIỚI THIỆU NGẮN (1–3 dòng)
+2) DỊCH VỤ/SẢN PHẨM (danh sách + mô tả 1 dòng)
+3) QUY TRÌNH (3–7 bước)
+4) CHÍNH SÁCH (đổi trả, bảo hành, đặt lịch, thanh toán, huỷ lịch)
+5) GIÁ/ƯỚC TÍNH (nếu có) + điều kiện áp dụng
+6) FAQ (10–30 câu)
+7) TRƯỜNG HỢP CẦN HỎI THÊM (các câu hỏi “chốt thông tin”)
+8) GIỚI HẠN/MIỄN TRỪ TRÁCH NHIỆM (nếu cần)
+
+CÂU LỆNH MẪU (COPY DÁN VÀO CHATGPT)
+
+1) Tạo mới knowledge theo chuyên ngành + thông tin bạn cung cấp
+---
+Bạn là chuyên gia biên soạn tài liệu knowledge cho AI Agent.
+Hãy tạo file `knowledge/knowledge.txt` ngắn gọn nhưng đầy đủ, ưu tiên bullet points, có cấu trúc rõ ràng.
+Yêu cầu: không bịa thông tin; nếu thiếu dữ liệu hãy tạo mục "CẦN HỎI THÊM" để AI hỏi lại người dùng.
+
+CHUYÊN NGÀNH/MỤC ĐÍCH: <ví dụ: CSKH cửa hàng nội thất / Tư vấn khóa học / Bất động sản / Spa / Phòng khám / Nhà hàng / Gia sư / Tuyển dụng / Luật / Kế toán>
+THÔNG TIN BẠN CÓ (dán vào đây):
+<dán mô tả, dịch vụ, quy trình, chính sách, giá, FAQ...>
+
+Hãy xuất ra đúng nội dung của `knowledge/knowledge.txt` (không thêm giải thích ngoài lề).
+---
+
+2) Cập nhật knowledge theo “thông tin mới” (thay chuyên ngành/đổi dịch vụ)
+---
+Dưới đây là nội dung hiện tại của `knowledge/knowledge.txt`:
+<dán toàn bộ file hiện tại vào đây>
+
+THAY ĐỔI MỚI:
+- Chuyên ngành mới / dịch vụ mới: <...>
+- Thông tin cá nhân/đơn vị mới: <...>
+- Chính sách/bảng giá mới: <...>
+- FAQ mới (nếu có): <...>
+
+Hãy cập nhật lại file để phản ánh thay đổi, giữ ngắn gọn, bỏ phần trùng lặp, và vẫn dễ đọc.
+Chỉ xuất ra nội dung file sau khi cập nhật.
+---
+
+3) Tạo “FAQ theo ngành” nhanh (khi bạn chưa biết viết gì)
+---
+Hãy tạo 25 câu hỏi thường gặp (FAQ) và câu trả lời ngắn cho lĩnh vực: <ngành nghề>.
+Mục tiêu: giúp AI trả lời chuẩn, không lan man, ưu tiên hỏi lại khi thiếu dữ liệu.
+Chỉ xuất ra mục FAQ để mình dán vào `knowledge/knowledge.txt`.
+---
+
+GỢI Ý “ĐA MỤC ĐÍCH GIAO PHÓ CHO AI AGENT”
+- CSKH/Chốt lịch: thêm quy trình tiếp nhận + câu hỏi chốt thông tin + kịch bản xử lý từ chối.
+- Bán hàng: thêm USP, bảng giá, so sánh gói, phản biện phổ biến, ưu đãi.
+- Hỗ trợ kỹ thuật: thêm checklist chẩn đoán, lỗi thường gặp, cách khắc phục.
+- Tư vấn chuyên môn: thêm “nguyên tắc an toàn”, tiêu chí thu thập thông tin, khi nào chuyển chuyên gia thật.
+
+LƯU Ý
+
+- Nếu bạn đổi cấu trúc lớn, hãy thử hỏi AI vài câu để kiểm tra chất lượng trả lời sau khi cập nhật.

@@ -1,0 +1,31 @@
+HƯỚNG DẪN DÙNG THƯ MỤC templates/ (không cần sửa code)
+
+MỤC ĐÍCH
+- Bán / nhân bản nhanh: một repo, nhiều “bộ não” ngành chỉ bằng file .txt.
+- Giữ database/ cho tài liệu tra cứu dài về triển khai; templates/ chỉ là mẫu copy.
+
+CÁCH 1 — TEMPLATE CHUẨN (THEO NGÀNH)
+1. Chọn thư mục ngành, ví dụ: templates/spa/
+2. Copy đè lên file gốc (sao lưu bản cũ nếu cần):
+   - templates/spa/agent_config.txt        → agent_config.txt (gốc repo)
+   - templates/spa/knowledge.txt           → knowledge/knowledge.txt
+   - templates/spa/prompts.txt           → prompts/prompts.txt
+   - templates/spa/branding.txt          → ui/branding.txt
+3. Mở từng file, sửa tên dịch vụ, giá, CTA, SĐT, link theo business của bạn.
+4. Commit → Push (Streamlit Cloud tự cập nhật).
+
+CÁCH 2 — HIGH-CONVERSION (DẪN HỎI → GỢI Ý → CTA)
+1. Copy 4 file trong templates/high_conversion/ vào đúng vị trí gốc như trên.
+2. Mở knowledge/knowledge.txt và thêm (hoặc thay) phần flow ngành: copy nội dung từ
+   templates/high_conversion/flows/<tên_ngành>.txt
+   dán xuống cuối knowledge.txt (hoặc gộp vào phần QUY TRÌNH).
+3. Chỉnh CTA, tên thương hiệu, fallback trong prompts nếu cần.
+
+LƯU Ý
+- File trong templates/ không tự chạy trong app; chỉ sau khi copy vào đúng chỗ mới có hiệu lực.
+- Muốn học viên tìm thấy hướng nẫn bằng “tra cứu tài liệu” trong chat: file database/goi_y_template_da_nganh.txt đã trỏ về templates/.
+
+GỢI Ý BÁN GÓI
+- Basic: repo + 1 ngành mẫu.
+- Nâng cao: thêm high_conversion + flows.
+- Scale: càng nhiều thư mục ngành trong templates/ càng dễ upsell.

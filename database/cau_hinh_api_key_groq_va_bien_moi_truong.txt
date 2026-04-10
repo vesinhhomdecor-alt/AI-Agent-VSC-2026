@@ -1,0 +1,27 @@
+CẤU HÌNH API KEY GROQ (VÀ TÙY CHỌN GEMINI) — FILE .ENV VÀ BIẾN MÔI TRƯỜNG
+
+Mục tiêu:
+- Chạy app local hoặc hiểu các biến cần điền trên Streamlit Secrets.
+
+Bước 1 — Lấy Groq API Key
+- Vào https://console.groq.com/keys → đăng nhập → **Create API Key**.
+- Copy chuỗi dạng `gsk_...`; không chia sẻ công khai.
+
+Bước 2 — Chạy trên máy (local)
+- Trong thư mục project, đổi tên `.env.example` thành `.env` (nếu có sẵn).
+- Mở `.env` bằng Notepad; điền:
+  GROQ_API_KEY="gsk_..."
+- Tùy chọn: GEMINI_API_KEY, OPENAI_API_KEY, LLM_PROVIDERS (xem `.env.example` trong repo).
+
+Bước 3 — Thứ tự gọi API (LLM_PROVIDERS)
+- Ví dụ: `LLM_PROVIDERS=groq,gemini` — hệ thống gọi Groq trước, lỗi thì thử Gemini.
+- Chỉnh trong `.env` hoặc Secrets Streamlit.
+
+Bước 4 — Kiểm tra
+- Chạy `streamlit run app.py`; hỏi thử một câu. Nếu báo lỗi key: kiểm tra dấu ngoặc kép, khoảng trắng, và file `.env` nằm đúng thư mục gốc project.
+
+Lưu ý:
+- Free tier có giới hạn; khi hết quota app có thể báo lỗi — đợi hoặc đổi provider trong LLM_PROVIDERS.
+- Tài liệu lấy key Gemini/OpenAI xem thư mục `docs/` trong repo (nếu giảng viên cung cấp).
+
+Khóa học: **https://ledacchien.com**

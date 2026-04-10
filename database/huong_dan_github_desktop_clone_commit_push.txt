@@ -1,0 +1,34 @@
+HƯỚNG DẪN GITHUB DESKTOP: CLONE, COMMIT, PUSH
+
+Mục tiêu:
+- Kéo code từ GitHub về máy, chỉnh sửa file .txt / prompts, rồi đẩy lại lên GitHub để Streamlit tự build lại app.
+
+Bước 1 — Cài đặt và đăng nhập
+- Tải GitHub Desktop: https://desktop.github.com/
+- Cài đặt → đăng nhập bằng tài khoản GitHub (Authorize khi được hỏi).
+
+Bước 2 — Clone repository
+- Trên web GitHub, vào repo → nút **Code** → copy URL (HTTPS).
+- GitHub Desktop: **File** → **Clone repository** → dán URL → chọn thư mục trên máy → **Clone**.
+
+Bước 3 — Chỉnh sửa file
+- Mở thư mục vừa clone bằng Explorer; sửa `knowledge/knowledge.txt`, `prompts/prompts.txt`, hoặc thêm file trong `database/`.
+- Quay lại GitHub Desktop: tab **Changes** sẽ liệt kê file thay đổi.
+
+Bước 4 — Commit
+- Ở góc dưới trái, ô **Summary**: gõ mô tả ngắn (ví dụ: "Cap nhat knowledge bao gia").
+- Bấm **Commit to main** (hoặc tên nhánh bạn đang dùng).
+
+Bước 5 — Push lên GitHub
+- Bấm **Push origin** (hoặc **Publish branch** nếu lần đầu).
+- Đợi xong; trên github.com/repo bạn sẽ thấy commit mới.
+
+Bước 6 — Streamlit tự cập nhật
+- Nếu app đã liên kết repo này trên share.streamlit.io, thường vài phút sau Streamlit sẽ rebuild.
+- Nếu không thấy cập nhật: vào dashboard app → **Reboot** hoặc kiểm tra log lỗi.
+
+Xử lý lỗi thường gặp:
+- **Authentication failed**: đăng xuất GitHub Desktop, đăng nhập lại; kiểm tra quyền truy cập repo.
+- **Merge conflict**: với học viên mới, nên chỉ sửa trên một máy hoặc luôn Pull trước khi sửa (khóa học nâng cao hơn trên ledacchien.com).
+
+Khóa học chi tiết: **https://ledacchien.com**

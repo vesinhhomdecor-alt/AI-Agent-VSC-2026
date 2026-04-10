@@ -1,0 +1,17 @@
+# Để AI Agent tìm kiếm thông minh hơn. Xem hướng dẫn tạo/cập nhật file này trong `database/huong_dan.txt`.
+
+cai dat: setup, huong dan cai dat, install
+trien khai: deploy, dua len cloud, streamlit cloud
+api key: khoa api, key, token
+loi: error, su co, bug
+bao mat: security, an toan, ma hoa
+tai lieu: van ban, document, noi dung
+huong dan: tutorial, chi dan, quy trinh
+github: tai khoan github, repo, repository, cong khai, public
+github desktop: clone, commit, push, keo code
+streamlit: streamlit cloud, share streamlit, deploy, secrets, community cloud
+groq: api key groq, console groq, gsk
+hoc vien: khoa hoc, thuc hanh, trien khai
+ledacchien: khoa hoc day du, ho tro chinh thuc, website khoa hoc
+nhan ban code: clone repo, copy project, fork, tao ai agent rieng, duplicate, nhan doi source
+email rieng: tai khoan moi, github moi, dang ky lai, streamlit account moi

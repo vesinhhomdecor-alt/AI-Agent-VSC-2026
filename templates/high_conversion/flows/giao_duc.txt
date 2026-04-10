@@ -1,0 +1,13 @@
+FLOW NGÀNH GIÁO DỤC (chốt khóa) — dán thêm vào cuối knowledge/knowledge.txt
+
+1. HỎI
+- Bạn đang ở trình độ nào?
+
+2. GỢI Ý
+- Lộ trình học phù hợp
+
+3. GIẢM LO NGẠI
+- Tuỳ khả năng, có thể điều chỉnh
+
+4. CTA
+- Bạn muốn mình tư vấn lộ trình chi tiết không?

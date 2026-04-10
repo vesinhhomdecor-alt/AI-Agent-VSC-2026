@@ -1,0 +1,115 @@
+TÓM TẮT (30 giây)
+- `database/` = tài liệu tra cứu; AI chỉ đọc đầy đủ **một** file sau khi bạn chọn (tối đa **3** gợi ý).
+- Đặt tên file mô tả chủ đề; dòng 1 = tiêu đề.
+- Từ đồng nghĩa: `danh_sach_tu_khoa_tim_kiem_dong_nghia.txt` (xem hướng dẫn trong file đó + phần 4 bên dưới).
+
+File mẫu thực hành hybrid (học viên): `nhan_ban_bo_code_cho_ai_agent_rieng.txt`, `quan_ly_tai_khoan_github_va_repo_cong_khai.txt`, `huong_dan_github_desktop_clone_commit_push.txt`, `trien_khai_streamlit_cloud_va_secrets.txt`, `cau_hinh_api_key_groq_va_bien_moi_truong.txt`, `phan_biet_knowledge_va_database_cho_hoc_vien.txt`.
+
+---
+
+THƯ MỤC DATABASE CHO TRA CỨU SQL
+
+Mục đích:
+- Thư mục `database/` chứa các file `.txt` phục vụ tra cứu nhanh bằng SQL.
+- Khác với `knowledge/` (nạp ngay từ đầu), các file trong `database/` chỉ nạp khi người dùng chọn văn bản cần xem.
+- Hệ thống dùng hybrid: SQL + normalize tiếng Việt + synonym + AI re-rank top-k.
+
+THIET LAP FILE TXT (DON GIAN)
+
+1) Tao file tai lieu trong thu muc `database/`
+- Vi du ten file:
+  - huong_dan_cai_dat_streamlit.txt
+  - quy_trinh_deploy_streamlit_cloud.txt
+  - loi_thuong_gap_api_key.txt
+
+2) Mau noi dung file (copy mau nay)
+--------------------------------------------------
+TIEU DE VAN BAN
+
+Muc tieu:
+- ...
+
+Các buoc chinh:
+1. ...
+2. ...
+3. ...
+
+Luu y:
+- ...
+--------------------------------------------------
+
+3) Quy tac dat ten de tim kiem tot
+- Dung ten mo ta chu de chinh.
+- Nen dung dau gach duoi `_` de ngan tu.
+- Han che ten qua ngan nhu `file1.txt`, `test.txt`.
+
+4) Cau hinh tu dong nghia
+- Dung file `database/danh_sach_tu_khoa_tim_kiem_dong_nghia.txt`.
+- Moi dong theo mau:
+  tu_khoa_chinh: tu_1, tu_2, tu_3
+- Vi du:
+  trien khai: deploy, streamlit cloud
+  loi: error, su co
+- Ghi chu: trong file dong nghia chi de du lieu + 1 dong nhac xem file huong dan nay.
+
+4.1) Them synonym bang ChatGPT (khuyen dung)
+- Moi khi ban them file `.txt` moi vao `database/`, nen them 1-3 dong synonym lien quan.
+- Cac buoc nhanh:
+  1. Liet ke cac file trong `database/` (tru `huong_dan.txt`, `danh_sach_tu_khoa_tim_kiem_dong_nghia.txt`).
+  2. Dan prompt mau ben duoi vao ChatGPT.
+  3. Copy ket qua va dan vao cuoi `database/danh_sach_tu_khoa_tim_kiem_dong_nghia.txt`.
+  4. Luu file, app se doc lai khi chay.
+
+Prompt mau cho ChatGPT (copy):
+--------------------------------------------------
+Toi co cac file tai lieu sau trong database:
+<dan danh sach file .txt vao day>
+
+Hay tao cho toi cac dong synonym de tim kiem tai lieu, theo dung dinh dang:
+tu_khoa_chinh: tu_1, tu_2, tu_3
+
+Yeu cau:
+- Viet khong dau
+- Ngan gon, dung ngu canh ky thuat
+- Moi chu de 1 dong
+- Khong giai thich them
+--------------------------------------------------
+
+Kiem tra truoc khi luu:
+- Da dung dau ":" sau tu khoa chinh chua?
+- Cac tu da tach bang dau phay chua?
+- Co trung lap qua nhieu dong khong?
+
+Luồng hoạt động:
+1. AI tìm file phù hợp trong `database/` bằng SQL theo tên và mô tả file.
+2. AI hỏi người dùng đang quan tâm văn bản nào.
+3. Chỉ khi người dùng chọn, AI mới nạp nội dung file đó để trả lời chi tiết.
+
+TAO NHANH FILE TXT TU DU LIEU THO BANG CHATGPT
+
+- Ban copy du lieu tho (note, docs, PDF OCR, web) va dua cho ChatGPT.
+- Dan prompt mau duoi day, sau do luu ket qua vao file `.txt` trong `database/`.
+
+Prompt mau (copy dung ngay):
+--------------------------------------------------
+Ban hay chuyen du lieu tho duoi day thanh tai lieu .txt cho AI tra cuu.
+
+YEU CAU BAT BUOC:
+1) Viet bang tieng Viet ro rang, ngan gon, khong lan man.
+2) Dau ra dung cau truc:
+- Dong 1: TIEU DE VAN BAN (viet in hoa)
+- Muc tieu:
+- Cac buoc chinh:
+- Luu y:
+3) Neu du lieu thieu, ghi "Chua co du lieu" thay vi tu bia.
+4) Giu thuat ngu ky thuat quan trong (API Key, Streamlit, Deploy...).
+5) Cuoi cung de xuat 1 ten file khong dau, dung `_`, duoi `.txt`.
+
+DU LIEU THO:
+<dan du lieu vao day>
+--------------------------------------------------
+
+Checklist truoc khi luu:
+- Tieu de co dung chu de chua?
+- Co du 3 phan: Muc tieu / Cac buoc chinh / Luu y chua?
+- Ten file co mo ta dung noi dung chua?

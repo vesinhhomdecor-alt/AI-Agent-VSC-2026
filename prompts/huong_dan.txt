@@ -1,0 +1,105 @@
+TÓM TẮT (30 giây)
+- Sửa `prompts.txt`: các khối `### system_prompt.txt`, `### greeting.txt`, …
+- Không đổi tên dòng `### ...` nếu muốn app đọc đúng.
+- File `huong_dan.txt` chỉ để đọc, không nạp vào AI.
+
+---
+
+MỤC ĐÍCH THƯ MỤC `prompts/`
+
+- File dùng cho AI nạp vào hệ thống: `prompts.txt`
+  - Bên trong có nhiều khối nội dung, mỗi khối bắt đầu bằng dòng tiêu đề dạng: `### <ten_file>.txt`
+  - Ví dụ: `### system_prompt.txt`, `### greeting.txt`, `### fallback_prompt.txt`, `### ten_thuong_hieu.txt`
+
+- File này (`huong_dan.txt`) CHỈ để người dùng đọc hướng dẫn và KHÔNG được nạp vào hệ thống.
+
+CÁCH CHỈNH NỘI DUNG
+
+- Muốn đổi lời chào đầu tiên: sửa khối `### greeting.txt`
+- Muốn đổi thông báo fallback khi lỗi: sửa khối `### fallback_prompt.txt`
+- Muốn đổi luật trả lời của AI: sửa khối `### system_prompt.txt`
+- Muốn đổi tiêu đề + dòng mô tả trên giao diện: sửa 2 dòng đầu trong khối `### ten_thuong_hieu.txt`
+
+------------------------------------------------------------
+CẤU HÌNH NHIỀU API (TỰ ĐỘNG FALLBACK)
+------------------------------------------------------------
+
+- Ứng dụng có thể chạy với 1 API (chỉ cần khai báo 1 dòng API key) hoặc nhiều API.
+- Thứ tự ưu tiên gọi LLM được khai báo bằng biến `LLM_PROVIDERS` (phân tách bởi dấu phẩy):
+  - Ví dụ: `LLM_PROVIDERS=groq,gemini` hoặc `LLM_PROVIDERS=groq,openai,gemini`
+- Quy tắc:
+  - API/provider đứng trên sẽ được gọi trước.
+  - Nếu API đứng trước bị lỗi / rate-limit / vượt quota miễn phí thì hệ thống tự chuyển sang API tiếp theo.
+- Code mẫu mặc định KHÔNG bắt buộc dùng API của ChatGPT/GPT.
+  - Khách hàng có thể thử nghiệm thêm bằng cách thêm `OPENAI_API_KEY` và đưa `openai` vào `LLM_PROVIDERS`.
+
+------------------------------------------------------------
+HƯỚNG DẪN DÙNG CHATGPT ĐỂ TẠO/SỬA `prompts/prompts.txt`
+------------------------------------------------------------
+
+MỤC TIÊU
+- `prompts/` quyết định “phong cách giao tiếp”, “luật trả lời”, “lời chào”, “fallback”.
+- Khi đổi CHUYÊN NGÀNH / VAI TRÒ / CÁCH NÓI / QUY TẮC TRẢ LỜI, bạn chủ yếu sửa:
+  - `### system_prompt.txt`
+  - `### greeting.txt`
+
+NGUYÊN TẮC ĐỂ KHÔNG TỐN TOKEN
+- Viết ngắn, rõ, ít lặp.
+- Chỉ đặt “luật” quan trọng nhất (5–10 dòng là đủ).
+- Tránh nhắc đi nhắc lại thông tin thương hiệu/số điện thoại trong prompt (AI dễ copy vào mọi câu trả lời).
+
+CÂU LỆNH MẪU (COPY DÁN VÀO CHATGPT)
+
+1) Cập nhật theo chuyên ngành mới (khuyến nghị)
+Dán nguyên đoạn này vào ChatGPT và thay phần trong ngoặc <...>:
+
+---
+Bạn là chuyên gia viết prompt. Hãy tạo lại nội dung cho 2 khối sau để phù hợp với CHUYÊN NGÀNH mới và giữ phong cách: ngắn gọn, đi thẳng vào vấn đề, xưng hô "Tôi" và "Bạn", KHÔNG bịa thông tin nếu thiếu dữ liệu.
+
+CHUYÊN NGÀNH/VAI TRÒ MỚI: <ví dụ: Tư vấn tuyển sinh đại học / Luật sư doanh nghiệp / Bác sĩ dinh dưỡng / Gia sư IELTS / CSKH spa / Sale B2B / Kỹ sư phần mềm>
+PHONG CÁCH TRẢ LỜI: <ví dụ: thân thiện, chuyên nghiệp, bullet points, hỏi lại 1 câu nếu thiếu dữ liệu>
+CẤM/PHẠM VI: <ví dụ: không tư vấn y khoa thay bác sĩ; không đưa giá nếu chưa có bảng giá; không nói các thông tin nội bộ>
+
+Hãy xuất ra CHÍNH XÁC theo định dạng sau (giữ nguyên tiêu đề ###):
+
+### system_prompt.txt
+<nội dung mới>
+
+### greeting.txt
+<nội dung mới>
+---
+
+2) Cập nhật theo thông tin cá nhân/đơn vị mới (khi cần)
+---
+Hãy chỉnh lại lời chào và cách xưng hô để phù hợp thông tin sau, nhưng vẫn giữ ngắn gọn.
+
+THÔNG TIN MỚI:
+- Tên trợ lý: <...>
+- Đơn vị/Thương hiệu: <...>
+- Mục tiêu phục vụ: <...>
+- Giọng điệu: <...>
+
+Xuất ra đúng định dạng:
+
+### greeting.txt
+<nội dung mới>
+---
+
+3) Tối ưu hoá prompt để tiết kiệm token (nếu bạn đã viết dài)
+---
+Hãy rút gọn nội dung `### system_prompt.txt` xuống còn tối đa 8 dòng, giữ nguyên ý nghĩa, bỏ mọi phần dư thừa, và vẫn đảm bảo:
+- ưu tiên knowledge
+- không bịa
+- trả lời ngắn gọn
+Xuất ra đúng:
+
+### system_prompt.txt
+<bản rút gọn>
+---
+
+LƯU Ý QUAN TRỌNG
+- Khi ChatGPT trả kết quả, bạn chỉ cần copy phần `### ...` tương ứng dán vào đúng vị trí trong `prompts/prompts.txt`.
+- Không đổi tên các tiêu đề khối `### ...` nếu bạn muốn hệ thống đọc đúng.
+LƯU Ý
+
+- Không đổi tên các tiêu đề khối `### ...` nếu bạn muốn hệ thống đọc đúng.

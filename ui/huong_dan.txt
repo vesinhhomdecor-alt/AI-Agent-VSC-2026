@@ -1,0 +1,31 @@
+TÓM TẮT (20 giây)
+- Chỉ cần sửa `branding.txt`: dòng 1 = tiêu đề, dòng 2 = mô tả (không đưa vào prompt AI).
+
+---
+
+MỤC ĐÍCH THƯ MỤC `ui/`
+
+- `branding.txt`: chỉ dùng để hiển thị trên giao diện (tiêu đề + dòng mô tả/thông tin liên hệ).
+- Các file trong `ui/` KHÔNG được nạp vào System Prompt/Knowledge của AI.
+
+ĐỊNH DẠNG `branding.txt`
+
+- Dòng 1: Tiêu đề lớn (khuyến nghị chỉ dùng chữ thường/in hoa, không cần Markdown).
+- Dòng 2: Mô tả ngắn hoặc thông tin liên hệ.
+
+LƯU Ý
+
+- Nếu bạn muốn in đậm/in nghiêng, hãy chỉnh trong `app.py` (phần CSS/HTML), không nên dùng ký tự Markdown `**` trong `branding.txt`.
+
+------------------------------------------------------------
+GỢI Ý CẤU HÌNH NHIỀU API (TỰ ĐỘNG FALLBACK)
+------------------------------------------------------------
+
+- Ứng dụng có thể chạy với 1 API (khai báo 1 dòng) hoặc nhiều API.
+- Trên Streamlit Secrets / file `.env`, khai báo thứ tự gọi LLM bằng:
+  - `LLM_PROVIDERS=groq,gemini` (mặc định) hoặc `LLM_PROVIDERS=groq,openai,gemini`
+- Quy tắc:
+  - Provider đứng trước sẽ được gọi trước.
+  - Nếu provider đứng trước bị lỗi / rate-limit / vượt quota miễn phí thì hệ thống tự chuyển sang provider kế tiếp.
+- Code mẫu mặc định KHÔNG bắt buộc dùng API của ChatGPT/GPT.
+  - Khách hàng có thể thử nghiệm thêm bằng cách thêm `OPENAI_API_KEY` và đưa `openai` vào `LLM_PROVIDERS`.

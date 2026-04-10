@@ -1,0 +1,29 @@
+PHÂN BIỆT THƯ MỤC KNOWLEDGE VÀ DATABASE (FILE TXT) — THỰC HÀNH HYBRID
+
+Mục tiêu:
+- Biết chỗ đặt nội dung để AI “luôn nhớ” và chỗ đặt tài liệu dài chỉ mở khi tra cứu (tiết kiệm token + thực hành SQL).
+
+1) Thư mục knowledge/
+- File `knowledge.txt` (hoặc nhiều `.txt` tùy cấu hình code): nội dung được **ghép vào mỗi lần chat** (system prompt).
+- Dùng cho: FAQ ngắn, giới thiệu khóa học, quy tắc trả lời nền, dữ liệu cần AI luôn thấy (ví dụ bảng giá rút gọn).
+- Hạn chế: quá dài sẽ tốn token và chậm.
+
+2) Thư mục database/
+- Chứa các file `.txt` tài liệu **không** nạp hết vào mỗi lần chat.
+- App tìm theo từ khóa (SQL + normalize + đồng nghĩa), hiển thị tối đa **3** gợi ý; khi bạn **chọn một** file, AI mới đọc **đầy đủ** nội dung file đó.
+- Dùng cho: quy trình dài (GitHub, Streamlit, hướng dẫn từng bước), tài liệu tham khảo dày.
+
+3) File danh_sach_tu_khoa_tim_kiem_dong_nghia.txt
+- Mỗi dòng: `tu_khoa: dong_nghia1, dong_nghia2` (không dấu khuyến nghị).
+- Giúp người dùng gõ “deploy” vẫn tìm được tài liệu “triển khai”.
+
+4) Cách hỏi trong app để kích hoạt tra cứu database
+- Dùng từ gợi ý: **tài liệu**, **tra cứu**, **file**, **hướng dẫn**, **nội dung**…
+- Ví dụ: “Tôi muốn tra cứu tài liệu về GitHub Desktop” hoặc “Hướng dẫn deploy Streamlit”.
+
+5) Thực nghiệm cho học viên
+- Thêm file `.txt` mới vào `database/` với dòng đầu là **tiêu đề rõ**.
+- Thêm vài dòng đồng nghĩa trong `danh_sach_tu_khoa_tim_kiem_dong_nghia.txt`.
+- Push lên GitHub; trên app deployed hỏi thử để xem danh sách gợi ý.
+
+Tài liệu đầy đủ trong repo: `database/huong_dan.txt`. Khóa học: **https://ledacchien.com**

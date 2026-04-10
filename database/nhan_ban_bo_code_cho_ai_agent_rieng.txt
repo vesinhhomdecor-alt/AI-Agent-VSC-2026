@@ -1,0 +1,90 @@
+NHÂN BẢN BỘ CODE — TẠO AI AGENT / REPO RIÊNG (CHECKLIST + CÂY THƯ MỤC)
+
+Mục tiêu: Bạn có một project Streamlit giống cấu trúc mẫu, repo và API key trên tài khoản của chính bạn.
+
+---
+
+PHẦN A — NÊN CÓ TRONG BẢN COPY / REPO MỚI
+
+- `app.py`
+- `requirements.txt` (bắt buộc cho Streamlit Cloud; nếu thiếu trong bản copy — tạo theo khóa học hoặc hướng dẫn triển khai)
+- `utils/` → toàn bộ file `.py` (ví dụ: `config.py`, `llm_client.py`, `prompt_loader.py`, `knowledge_loader.py`, `knowledge_sql.py`, `ui_loader.py`, `obf_text.py`)
+- `prompts/` → `prompts.txt` và các `huong_dan.txt` nếu có
+- `knowledge/` → `knowledge.txt` và các file `.txt` bạn muốn nạp nền
+- `database/` → các file `.txt` tra cứu + `danh_sach_tu_khoa_tim_kiem_dong_nghia.txt`
+- `ui/` → `branding.txt`, `huong_dan.txt`, …
+- `docs/` (tùy chọn) — Markdown cho người đọc, không bắt buộc để app chạy
+- `image/` (tùy chọn) — ví dụ `logo.png`, `.gitkeep`
+- Gốc repo: `README.md`, `huong_dan_nhanh.txt`, `.gitignore`, `.env.example`
+
+---
+
+PHẦN B — KHÔNG COPY HOẶC KHÔNG ĐẨY LÊN GIT
+
+- `__pycache__/` (mọi cấp) và `*.pyc`
+- `.env` (chứa secret local)
+- `.streamlit/secrets.toml` (secret trên máy — trên cloud dùng Secrets của Streamlit)
+- `.venv/`, `venv/`, `env/`, …
+- `database/*.db` (file SQLite index — có thể để app tái tạo)
+- Thư mục `.git/` của bản copy tay nếu bạn muốn repo sạch: xóa rồi `git init` và kết nối GitHub repo mới
+- Tùy chọn: `.devcontainer/`, `.cursorrules` (chỉ môi trường dev)
+
+---
+
+PHẦN C — CÂY THƯ MỤC THAM CHIẾU (NHÌN TỪ NGOÀI VÀO)
+
+Gốc project (ví dụ tên thư mục của bạn):
+```
+(tên_thu_muc)/
+├── app.py
+├── requirements.txt          ← cần cho deploy; tạo nếu thiếu
+├── README.md
+├── huong_dan_nhanh.txt
+├── .gitignore
+├── .env.example              ← mẫu biến môi trường, không chứa key thật
+├── utils/
+│   ├── *.py
+│   └── (không giữ __pycache__)
+├── prompts/
+├── knowledge/
+├── database/
+│   ├── *.txt
+│   └── (bỏ qua *.db khi đóng gói sạch)
+├── ui/
+├── docs/                     ← tùy chọn
+└── image/                    ← tùy chọn
+```
+
+Bên ngoài / ẩn thường **không** đưa vào Git:
+```
+.env
+.streamlit/secrets.toml
+__pycache__/
+.venv/ hoặc venv/
+```
+
+---
+
+PHẦN D — EMAIL & TÀI KHOẢN RIÊNG
+
+Dùng **một email (hoặc bộ tài khoản) riêng** để đăng ký và quản lý:
+- GitHub (tài khoản + repo của bạn)
+- Streamlit Community Cloud
+- Groq Console (API key)
+- Google AI Studio / Gemini (nếu dùng)
+
+Tránh dùng chung email demo của người khác để không lẫn quyền sở hữu repo, hóa đơn/quota, và rò rỉ key.
+
+---
+
+PHẦN E — GIỮ BẢN MẪU / KHÓA HỌC (HÀI HƯỚC NHẸ)
+
+Đừng vội “cho tôi nghỉ việc” sau khi copy code nhé — **giữ lại ledacchien.com và tài liệu khóa học** để tôi vẫn có thể **hướng dẫn bạn** từng bước tinh chỉnh. Bạn đang mượn khung; phần “tinh” nằm ở prompt, knowledge và thói quen triển khai.
+
+---
+
+PHẦN F — ĐỘNG VIÊN
+
+Hành trình này **rất đáng thử**: bạn **nhân bản** một khung chuẩn và **thay não** cho Agent của riêng mình (prompt, kiến thức, branding, tài liệu tra cứu). Mỗi lần sửa nhỏ rồi commit/push là một vòng tiến bộ — kiên trì vài vòng là bạn đã đi đúng kiểu người làm sản phẩm thật.
+
+Khóa học & hỗ trợ đầy đủ: https://ledacchien.com

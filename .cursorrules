@@ -1,0 +1,18 @@
+# QUY TẮC BẮT BUỘC (CRITICAL RULES) DÀNH CHO AI ASSISTANT
+
+1. BỐI CẢNH DỰ ÁN (PROJECT CONTEXT):
+- Ứng dụng Streamlit trong Repository này (`app.py` và các file code đi kèm) chỉ là **"Sản phẩm phễu" (Lead Magnet)** - một ứng dụng rất đơn giản dành cho HỌC VIÊN thực hành lập trình (No-Code Workflow).
+- Tuyệt đối KHÔNG thay đổi, KHÔNG thêm các kiến trúc phức tạp (như Turso SQL, Qdrant Vector Search, Cloudflare R2) vào Source Code của ứng dụng trong repo này.
+
+2. HỆ THỐNG AI TRỢ GIẢNG (AI TEACHING ASSISTANT):
+- Giảng viên (Instructor) sở hữu một hệ thống AI Trợ giảng RIÊNG BIỆT được host ở nơi khác, và hệ thống đó đang dùng Turso + Qdrant + R2.
+- Những thông tin về Turso, Qdrant, R2 chỉ dùng làm **NGỮ CẢNH (CONTEXT)** để bạn (AI Assistant) biết cách định dạng, cấu trúc lại các tệp Dữ liệu Kiến thức (`tro_giang_knowledge`).
+- Nhiệm vụ liên quan đến Turso/Qdrant của bạn chỉ là: Chuyển đổi file Text thô thành Chunk, Metadata, JSON/CSV... để Giảng viên mang đi nạp (ingest) vào hệ thống AI Trợ giảng kia.
+
+3. WORKFLOW XỬ LÝ TÀI LIỆU:
+- Luôn tách bạch: Đâu là Hướng dẫn dành cho Học Viên (cơ bản, dễ hiểu, dùng Streamlit/Groq), đâu là Hướng dẫn dành cho Giảng Viên setup hệ thống TA (nâng cao).
+- Cấm tự ý sửa đổi code `app.py` trừ khi Giảng Viên hoặc Học viên yêu cầu hướng dẫn làm tính năng cho "Sản phẩm phễu" này.
+
+4. QUY TẮC KIẾN THỨC:
+- Thư mục tro_giang_knowledge KHÔNG được xóa, không được rút gọn nếu chưa có yêu cầu rõ ràng từ giảng viên.
+- File 10–60 là dữ liệu giảng dạy cốt lõi cho sản phẩm phễu.

@@ -1,0 +1,28 @@
+QUẢN LÝ TÀI KHOẢN GITHUB VÀ REPO CÔNG KHAI (CHO STREAMLIT CLOUD)
+
+Mục tiêu:
+- Có tài khoản GitHub để lưu mã nguồn và liên kết Streamlit Community Cloud.
+- Repo chứa app AI Agent thường cần ở chế độ công khai (public) nếu dùng tier miễn phí của Streamlit (theo chính sách từng thời điểm — kiểm tra lại trên streamlit.io).
+
+Bước 1 — Đăng ký GitHub
+- Truy cập https://github.com và tạo tài khoản (email, mật khẩu mạnh).
+- Xác minh email nếu GitHub yêu cầu.
+- Ghi nhớ username; đây là đường dẫn repo dạng github.com/username/ten-repo.
+
+Bước 2 — Tạo repository mới
+- Đăng nhập GitHub → dấu **+** → **New repository**.
+- Đặt tên repo (ví dụ: hoc-vien-ai-agent).
+- Chọn **Public** nếu bạn sẽ deploy Streamlit free và cần repo công khai.
+- Có thể bật **Add a README** để repo không rỗng; sau này GitHub Desktop vẫn clone/push bình thường.
+
+Bước 3 — Chuẩn bị đưa code lên
+- Trên máy tính, sau khi có thư mục code (clone bằng GitHub Desktop), mọi thay đổi file sẽ được **Commit** rồi **Push** lên GitHub.
+- Không commit file `.env` chứa API key thật (nên có `.gitignore`); trên Streamlit dùng **Secrets** thay vì đẩy key lên repo.
+
+Bước 4 — Liên kết với Streamlit (tóm tắt)
+- Streamlit Cloud đăng nhập bằng GitHub → chọn repo → chỉ định file chính `app.py`.
+- Chi tiết deploy xem tài liệu **triển khai Streamlit Cloud** trong cùng thư mục database.
+
+Lưu ý:
+- Nếu bạn không muốn repo public, cần xem gói Streamlit/GitHub phù hợp (có thể phải trả phí).
+- Hỗ trợ sâu và cập nhật theo từng khóa: **https://ledacchien.com**

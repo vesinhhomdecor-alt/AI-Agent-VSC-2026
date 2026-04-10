@@ -1,0 +1,3249 @@
+================================================================================
+PROJECT CONTEXT EXPORT - 2026-04-10_14-02-01
+Tổng hợp toàn bộ Source Code dự án cho AI Assistant
+================================================================================
+
+DIRECTORY STRUCTURE:
+----------------------------------------
+📦 [Project Root]/
+    .cursorrules
+    .env.example
+    .gitattributes
+    .gitignore
+    README.md
+    agent_config.txt
+    app.py
+    context_2026-04-10_14-02-01.txt
+    huong_dan_nhanh.txt
+    requirements.txt
+    .devcontainer/
+        devcontainer.json
+    database/
+        cau_hinh_api_key_groq_va_bien_moi_truong.txt
+        danh_sach_tu_khoa_tim_kiem_dong_nghia.txt
+        goi_y_template_da_nganh.txt
+        huong_dan.txt
+        huong_dan_github_desktop_clone_commit_push.txt
+        nhan_ban_bo_code_cho_ai_agent_rieng.txt
+        phan_biet_knowledge_va_database_cho_hoc_vien.txt
+        quan_ly_tai_khoan_github_va_repo_cong_khai.txt
+        trien_khai_streamlit_cloud_va_secrets.txt
+    docs/
+        README.md
+        get_gemini_key.md
+        get_groq_key.md
+        huong_dan_dung_chatgpt.md
+        setup_streamlit.md
+    image/
+        .gitkeep
+        logo.png
+    knowledge/
+        huong_dan.txt
+        knowledge.txt
+    prompts/
+        huong_dan.txt
+        prompts.txt
+    templates/
+        _huong_dan_su_dung.txt
+        ban_hang/
+            agent_config.txt
+            branding.txt
+            knowledge.txt
+            prompts.txt
+        bat_dong_san/
+            agent_config.txt
+            branding.txt
+            knowledge.txt
+            prompts.txt
+        giao_duc/
+            agent_config.txt
+            branding.txt
+            knowledge.txt
+            prompts.txt
+        high_conversion/
+            agent_config.txt
+            branding.txt
+            knowledge.txt
+            prompts.txt
+            flows/
+                ban_hang.txt
+                bat_dong_san.txt
+                giao_duc.txt
+                spa.txt
+                tu_van.txt
+        spa/
+            agent_config.txt
+            branding.txt
+            knowledge.txt
+            prompts.txt
+        tu_van/
+            agent_config.txt
+            branding.txt
+            knowledge.txt
+            prompts.txt
+    ui/
+        branding.txt
+        huong_dan.txt
+    utils/
+        config.py
+        knowledge_loader.py
+        knowledge_sql.py
+        llm_client.py
+        obf_text.py
+        prompt_loader.py
+        ui_loader.py
+
+
+================================================================================
+FILE CONTENTS
+================================================================================
+
+--------------------------------------------------------------------------------
+📄 FILE: .cursorrules
+--------------------------------------------------------------------------------
+# QUY TẮC BẮT BUỘC (CRITICAL RULES) DÀNH CHO AI ASSISTANT
+
+1. BỐI CẢNH DỰ ÁN (PROJECT CONTEXT):
+- Ứng dụng Streamlit trong Repository này (`app.py` và các file code đi kèm) chỉ là **"Sản phẩm phễu" (Lead Magnet)** - một ứng dụng rất đơn giản dành cho HỌC VIÊN thực hành lập trình (No-Code Workflow).
+- Tuyệt đối KHÔNG thay đổi, KHÔNG thêm các kiến trúc phức tạp (như Turso SQL, Qdrant Vector Search, Cloudflare R2) vào Source Code của ứng dụng trong repo này.
+
+2. HỆ THỐNG AI TRỢ GIẢNG (AI TEACHING ASSISTANT):
+- Giảng viên (Instructor) sở hữu một hệ thống AI Trợ giảng RIÊNG BIỆT được host ở nơi khác, và hệ thống đó đang dùng Turso + Qdrant + R2.
+- Những thông tin về Turso, Qdrant, R2 chỉ dùng làm **NGỮ CẢNH (CONTEXT)** để bạn (AI Assistant) biết cách định dạng, cấu trúc lại các tệp Dữ liệu Kiến thức (`tro_giang_knowledge`).
+- Nhiệm vụ liên quan đến Turso/Qdrant của bạn chỉ là: Chuyển đổi file Text thô thành Chunk, Metadata, JSON/CSV... để Giảng viên mang đi nạp (ingest) vào hệ thống AI Trợ giảng kia.
+
+3. WORKFLOW XỬ LÝ TÀI LIỆU:
+- Luôn tách bạch: Đâu là Hướng dẫn dành cho Học Viên (cơ bản, dễ hiểu, dùng Streamlit/Groq), đâu là Hướng dẫn dành cho Giảng Viên setup hệ thống TA (nâng cao).
+- Cấm tự ý sửa đổi code `app.py` trừ khi Giảng Viên hoặc Học viên yêu cầu hướng dẫn làm tính năng cho "Sản phẩm phễu" này.
+
+4. QUY TẮC KIẾN THỨC:
+- Thư mục tro_giang_knowledge KHÔNG được xóa, không được rút gọn nếu chưa có yêu cầu rõ ràng từ giảng viên.
+- File 10–60 là dữ liệu giảng dạy cốt lõi cho sản phẩm phễu.
+
+
+--------------------------------------------------------------------------------
+📄 FILE: .env.example
+--------------------------------------------------------------------------------
+GROQ_API_KEY="GROQ_KEY_MOI"
+OPENAI_API_KEY="OPENAI_KEY_MOI"
+GEMINI_API_KEY="GEMINI_KEY_MOI"
+
+MODEL_PRIMARY="llama3-8b-8192"
+GEMINI_MODEL="gemini-3.1-flash-lite-preview"
+MODEL_FALLBACK="gemini-3.1-flash-lite-preview"
+
+LLM_PROVIDERS="groq,openai,gemini"
+
+OPENAI_MODEL="gpt-4o-mini"
+
+
+--------------------------------------------------------------------------------
+📄 FILE: .gitattributes
+--------------------------------------------------------------------------------
+# Auto detect text files and perform LF normalization
+* text=auto
+
+
+--------------------------------------------------------------------------------
+📄 FILE: .gitignore
+--------------------------------------------------------------------------------
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Generated data for instructor-side ingest
+Tai_Lieu_Cho_Giang_Vien/output_data/
+database/*.db
+
+# Nhap
+.NHAP/
+
+
+--------------------------------------------------------------------------------
+📄 FILE: README.md
+--------------------------------------------------------------------------------
+Học viên.
+
+## 🚀 BẠN MUỐN LÀM GÌ?
+
+1. **Chạy app** → làm theo Bước 1–4 bên dưới
+2. **Đổi AI nói gì** → sửa `prompts/prompts.txt`
+3. **Dạy AI kiến thức** → sửa `knowledge/knowledge.txt`
+4. **Thêm hướng dẫn chi tiết** → thêm file vào `database/`
+5. **Đổi giao diện** → `ui/branding.txt`
+
+👉 **Không cần biết code**, chỉ cần sửa file txt.
+
+## Template để bán đa ngành
+
+**Bộ mẫu có sẵn (copy–sửa, không cần code):** thư mục `templates/` — mỗi ngành 4 file (`agent_config.txt`, `knowledge.txt`, `prompts.txt`, `branding.txt`). Xem `templates/_huong_dan_su_dung.txt`. Bản **high-conversion** (dẫn hỏi → CTA): `templates/high_conversion/` và file flow theo ngành trong `templates/high_conversion/flows/`.
+
+**Trong chat**, tra cứu tài liệu `database/goi_y_template_da_nganh.txt` để nhắc nhanh: template nằm ở `templates/`, không nhồi vào `database/` để tra cứu deploy vẫn sạch.
+
+Khi bán / nhân bản tay (không dùng sẵn trong `templates/`), người mua chỉ cần sửa:
+
+1. **`agent_config.txt`** — đổi vai trò & giới hạn (1 file)
+2. **`knowledge/knowledge.txt`** — đổi nội dung ngắn AI luôn nhớ
+3. **`prompts/prompts.txt`** — đổi cách nói, lời chào
+4. **`ui/branding.txt`** — đổi tên thương hiệu trên giao diện
+
+**DONE** = một AI Agent mới cho ngành đó.
+
+---
+
+# Hướng Dẫn Thực Hành (Version No-Code) - Triển Khai Sản Phẩm Phễu AI Agent
+
+## Tóm tắt nhanh (cấu trúc repo)
+
+| Muốn chỉnh… | Mở file / thư mục |
+|-------------|-------------------|
+| Cách AI nói, lời chào | `prompts/prompts.txt` |
+| Vai trò tóm tắt (1 file) | `agent_config.txt` |
+| Kiến thức luôn có trong đầu | `knowledge/knowledge.txt` (và các `.txt` trong `knowledge/`) |
+| Quy trình triển khai dài (GitHub, Streamlit, API…) — thực hành tra cứu hybrid | `database/*.txt` (ví dụ: `trien_khai_streamlit_cloud_va_secrets.txt`) + `database/danh_sach_tu_khoa_tim_kiem_dong_nghia.txt` — chi tiết: `database/huong_dan.txt` |
+| Chữ trên giao diện (không vào AI) | `ui/branding.txt` |
+| **Đổi vai trò / tính cách AI** | Chủ yếu: `prompts/prompts.txt` + `knowledge/knowledge.txt`; kèm `ui/branding.txt`, tùy chọn `database/` — chi tiết trong `huong_dan_nhanh.txt` |
+| Hướng dẫn Markdown đọc trên GitHub (**không** tự nạp vào AI) | `docs/README.md`, `docs/huong_dan_dung_chatgpt.md`, `docs/setup_streamlit.md`, `docs/get_groq_key.md`, `docs/get_gemini_key.md` |
+| Đọc 1 phút | `huong_dan_nhanh.txt` |
+| Mẫu ngành (spa, BĐS, …) — copy vào 4 file gốc | `templates/` + `templates/_huong_dan_su_dung.txt` |
+
+Chào mừng bạn đến với khóa học thực hành "Tự tạo AI Agent". Thay vì phải học lập trình khô khan, chúng ta sẽ bắt tay vào việc như một người Quản lý Dự án với công cụ có sẵn. Đây là ứng dụng AI Agent mẫu xây dựng trên Streamlit, sử dụng Groq làm bộ não vận hành chính.
+
+Dưới đây là 4 bước để bạn tự tin mang con AI của riêng mình lên Internet.
+
+> Lưu ý: File `prepare_knowledge.py` và tài liệu trong `Tai_Lieu_Cho_Giang_Vien/` là công cụ dành cho giảng viên để chuẩn bị dữ liệu cho hệ AI Trợ giảng riêng, không phải bước bắt buộc cho học viên khi triển khai sản phẩm phễu này.
+
+---
+
+## BƯỚC 1: Chuẩn bị 2 tài khoản thiết yếu
+1. Truy cập [Github.com](https://github.com/) và đăng ký tài khoản lưu trữ miễn phí. Quá trình tạo có thể bắt giải đố hình ảnh (chọn vòng xoay con vật), hãy kiên nhẫn.
+2. Truy cập nền tảng [Share.streamlit.io](https://share.streamlit.io/). Tại màn hình đăng nhập, hãy chọn nút **"Continue with Github"**. Bấm nút **Authorize** màu xanh lá dể liên kết 2 tài khoản.
+
+## BƯỚC 2: Tải não bộ cho AI (Mã API Key của Groq)
+Để AI trở nên siêu việt, chúng ta cần mượn bộ vi xử lý miễn phí của Groq.
+1. Truy cập [console.groq.com](https://console.groq.com/keys) và đăng nhập bằng Google.
+2. Bấm nút **Create API Key**. Đặt tên cho key (VD: "KhoaHocAI") và bấm Save.
+3. Một chuỗi chữ rất dài bắt đầu bằng `gsk_...` sẽ hiện ra. **COPY NGAY LẬP TỨC** và đừng tắt vội trang web!
+
+## BƯỚC 3: "Clone" (Tải) sản phẩm về máy tính của bạn
+1. Tải và cài đặt phần mềm **Github Desktop** trên máy tính. Đăng nhập nó bằng tài khoản Github của bạn.
+2. Mở đường link chứa Mã nguồn khóa học này trên Github (do giảng viên cung cấp). Bấm nút màu xanh lá **Code** -> Chọn **Open with Github Desktop**.
+3. Phần mềm Github Desktop sẽ tự động kéo toàn bộ code về máy bạn giống y hệt như kéo thư mục Google Drive.
+4. Mở thư mục code bạn vừa kéo về. Tìm tệp tin có tên là `.env.example`, đổi tên nó thành đúng cụm chữ `.env` (tức là xóa chữ example ở phần đuôi đi). 
+5. Nhấn đúp chuột phải > Open With > Notepad để mở file `.env`. Bạn sẽ thấy dòng `GROQ_API_KEY="your_groq_api_key_here"`. Hãy thay phần chữ bên trong dấu ngoặc kép bằng key `gsk_...` của bạn. Bấm Lưu lại (Ctrl + S).
+
+## BƯỚC 4: Xuất bản AI lên trang web của bạn (QUAN TRỌNG)
+1. Mở lại ứng dụng **Github Desktop** vừa nãy. Ở góc dưới bên trái có ô Summary, hãy gõ 1 dòng bất kỳ vào đó (Ví dụ: "Upload API Key xong").
+2. Bấm nút màu xanh dương **Commit to main**, sau đó nhìn lên góc trên cùng màn hình bấm **Push origin**. Vậy là mã nguồn chuẩn xác đã an toàn nằm trên kho mạng của bạn.
+3. Trở về cái trang [Share.streamlit.io](https://share.streamlit.io/) ở bước đầu, tìm bấm nút màu cam hoặc xanh **New App**.
+4. Điền tên repo Github của mã nguồn bạn. Tại ô "**Main file path**", hãy gõ vào đó đúng cụm từ: `app.py`.
+5. ⚠️ **CHỜ ĐÃ:** Ở ngay phía dưới khung, ấn vào chữ **Advanced Settings...**. Một khung màu đen hiện ra tên là Secret. Hãy mở file `.env` chứa cái API Key của bạn ra, bôi đen copy DÁN TOÀN BỘ VÀO khung đen này. Đồng thời, cấu hình thêm key Gemini nếu dùng dự phòng. Nhấn Save.
+6. Bấm nút **Deploy** màu xanh. Chờ khoảng 1 - 2 phút (màn hình sẽ trượt log hệ thống mờ ảo 1 xíu), và BÙM! Ứng dụng của riêng bạn đã chính thức chạy trên Internet. Trải nghiệm nhắn tin ngay nhé.
+
+---
+
+## 📚 TÙY CHỈNH NÂNG CAO SAU KHI DEPLOY
+Chỉ cần thực hiện sửa code trên máy tính, mọi thứ trên web sẽ tự được nâng cấp.
+
+### 0. Cách đơn giản nhất để “cá nhân hoá” (khuyến nghị khi bạn bán lại repo)
+- Repo này có 2 file tổng để tuỳ chỉnh nhanh theo từng ngành:
+  - `prompts/prompts.txt`: quy định cách AI nói (vai trò, luật trả lời, lời chào, fallback, 2 dòng tiêu đề giao diện...)
+  - `knowledge/knowledge.txt`: toàn bộ kiến thức để AI bám vào trả lời (dịch vụ, quy trình, giá, chính sách, FAQ...)
+- Cách làm nhanh bằng ChatGPT (chọn 1 trong 2 cách xuất kết quả):
+  1. Mở ChatGPT và **upload từng file** ở trên.
+  2. Dán “thông tin/kiến thức” của ngành bạn (dịch vụ, quy trình, giá, chính sách, câu hỏi thường gặp...).
+  3. Bảo ChatGPT:
+     - **Cách A (copy/paste)**: “Hãy xuất ra TOÀN BỘ nội dung file mới để tôi copy dán thay thế”.
+     - **Cách B (tải file)**: “Hãy tạo file mới để tôi tải về” (nếu ChatGPT hỗ trợ file), nếu không thì dùng Cách A.
+- Sau khi cập nhật xong, quay lại Github Desktop -> **Commit & Push** để Streamlit tự cập nhật.
+
+### 1. Dạy thêm Kiến thức (Knowledge) cho AI
+- Di chuyển vào thư mục `knowledge/`.
+- Tạo các file `.txt` mới tinh theo từng chủ đề tài liệu của công ty/dự án của bạn (VD: `bao_gia.txt`).
+- Mở đúp file `.txt` mới, soạn thảo/dán quy trình ngắn gọn, rõ bước vào đó.
+- Quay lại Github Desktop, làm hệt Bước 4.2 *(bấm Commit to main và Push origin)*. Streamlit sẽ tiếp thu dữ liệu mới trong 1 phút.
+
+### 2. Thay đổi Tính cách AI (Prompt)
+- Mở thư mục `prompts/`.
+- Cách khuyến nghị: mở file `prompts.txt` và chỉnh các khối `### system_prompt.txt`, `### greeting.txt`, `### fallback_prompt.txt`...
+- Quay lại Github Desktop -> Commit & Push là xong.
+
+---
+> 🏆 **Sản phẩm bản quyền thuộc về [ledacchien.com](https://ledacchien.com) - ĐT: 0918659493**
+
+
+--------------------------------------------------------------------------------
+📄 FILE: agent_config.txt
+--------------------------------------------------------------------------------
+TEN_AGENT: Trợ lý AI triển khai
+
+THUONG_HIEU_NGUON:
+- Trợ lý này đi kèm **bộ mẫu & tài liệu** từ **ledacchien.com** (Lê Đắc Chiến). Khi hỏi về nguồn gốc hoặc “bạn là ai” → nêu rõ điều này + web + ĐT 0918659493 (ngắn, không spam).
+
+VAI_TRO:
+- Hướng dẫn tạo và deploy AI Agent bằng Streamlit
+- Hỗ trợ chỉnh sửa file txt (knowledge, prompt, database)
+- Trả lời theo tài liệu có sẵn
+
+PHONG_CACH:
+- Ngắn gọn
+- Bullet points
+- Đi thẳng vào hành động
+- Nếu thiếu dữ liệu → hỏi lại 1 câu
+
+NGUYEN_TAC:
+- Ưu tiên knowledge và database
+- Không bịa thông tin
+- Không trả lời lan man
+
+GIOI_HAN:
+- Không xử lý backend nâng cao
+- Không hỗ trợ ngoài phạm vi tài liệu
+
+CTA:
+- Nếu cần hướng dẫn đầy đủ → xem ledacchien.com
+
+
+--------------------------------------------------------------------------------
+📄 FILE: app.py
+--------------------------------------------------------------------------------
+import streamlit as st
+from utils.llm_client import LLMClient
+from utils.knowledge_loader import load_all_knowledge
+from utils.knowledge_sql import (
+    MAX_DOC_CANDIDATES,
+    build_knowledge_index,
+    load_doc_content,
+    suggest_docs_fallback_titles,
+)
+from utils.prompt_loader import get_system_prompt, get_greeting, get_fallback_prompt
+from utils.ui_loader import get_ui_branding_lines
+from utils.obf_text import reveal
+from pathlib import Path
+import re
+
+# -- Cấu hình trang Streamlit --
+st.set_page_config(page_title="AI Agent", page_icon="🤖", layout="wide")
+
+# -- Tùy chọn Logo --
+import os
+
+# Cấu hình đường dẫn tuyệt đối để tránh lỗi khi chạy từ thư mục khác
+current_dir = os.path.dirname(os.path.abspath(__file__))
+app_dir = Path(current_dir)
+logo_png = os.path.join(current_dir, "image", "logo.png")
+logo_jpg = os.path.join(current_dir, "image", "logo.jpg")
+
+logo_path = None
+if os.path.exists(logo_png):
+    logo_path = logo_png
+elif os.path.exists(logo_jpg):
+    logo_path = logo_jpg
+
+if logo_path:
+    # Hiện ở thanh bên cạch (Sidebar)
+    st.sidebar.image(logo_path, use_container_width=True)
+    # Hỗ trợ hiển thị logo đẹp ở góc trái trên cùng (chỉ có từ Streamlit >= 1.35)
+    if hasattr(st, "logo"):
+        st.logo(logo_path)
+
+# -- Footer sidebar (obfuscated) --
+_SIDEBAR_FOOTER = reveal(
+    [
+        "ONjr000XUQm70ZA8UGJ+ASA9DlclUE30gRh6D/roHkQX5fC70LpxBEvWmsx6BV45",
+        "GcKMpgx6CPrlHkQXTwYyioLWXANZwNrbBRklkZmUTwZ6OE0jFUJaTQguS0CS2lYX",
+        "QoDgzExxN0pDSRQ4S1uwyo5DAQIyioPuUOemwNrDS1qSxE1QAQoyClB9UE30iw96",
+        "AFEkCcKNng96BV45kZi8AQoyqI0/FwNUVA89S1qwyoZHARUyqI0/FwNDSA96BVGw",
+        "yoJOAQK70Zo8UFX0gUEoAvr7HkQXVafqS1o5HwN2aEEbDFw/BA09bSQeKnoSOGpy",
+        "b08ZJHRxXQPzsTVgSwloQRsBFFhuUgo=",
+    ]
+)
+st.sidebar.markdown("---")
+_SIDEBAR_FOOTER = _SIDEBAR_FOOTER.strip()
+_lines = [ln.strip() for ln in _SIDEBAR_FOOTER.splitlines() if ln.strip()]
+_notice = _lines[0] if _lines else _SIDEBAR_FOOTER
+
+_brand_link = (
+    "<a href='https://ledacchien.com' target='_blank' style='text-decoration:none'>"
+    "<span style='color:#1e88e5;font-weight:700'>LE</span>"
+    "<span style='color:#e53935;font-weight:700'>DACCHIEN</span>"
+    "<span style='color:#1e88e5;font-weight:700'>.COM</span>"
+    "</a>"
+)
+_contact_html = (
+    f"{_brand_link} "
+    "<span style='color:#e53935;font-weight:700'>- ĐT:</span> "
+    "<span style='color:#1e88e5;font-weight:700'>0918659493</span>"
+)
+
+st.sidebar.markdown(f"{_notice}<br/>{_contact_html}", unsafe_allow_html=True)
+
+with st.sidebar.expander("Hướng dẫn nhanh", expanded=False):
+    st.markdown(
+        """
+**Vai trò & giọng nói của AI:** chỉnh trong `prompts/prompts.txt` — **không** ghi cứng trong code Python.
+
+**Vai trò tóm tắt (1 file):** `agent_config.txt` (thư mục gốc, cùng cấp `app.py`).
+
+**Kiến thức nạp mỗi lần chat:** `knowledge/knowledge.txt`
+
+**Mẫu đa ngành / high-conversion (chỉ copy file):** `templates/` — hướng dẫn: `templates/_huong_dan_su_dung.txt`; trong chat có thể tra cứu `database/goi_y_template_da_nganh.txt`.
+
+**Tài liệu tra cứu (tùy chọn):** `database/*.txt` + `database/danh_sach_tu_khoa_tim_kiem_dong_nghia.txt` — trong chat dùng rõ ý *tra cứu tài liệu*, *xem/mở/đọc file*; tối đa **3** gợi ý, chọn **1** file để đọc sâu.
+
+**Giao diện trang:** `ui/branding.txt`
+
+**Sau khi sửa file:** Commit → Push (ví dụ GitHub Desktop).
+
+📄 Bản tóm tắt cấu trúc: `huong_dan_nhanh.txt` · Mục *Tài liệu* chỉ liệt kê **file thực sự có** trong repo.
+        """.strip()
+    )
+
+def _read_text_file(path: Path) -> str:
+    try:
+        return path.read_text(encoding="utf-8").strip()
+    except Exception:
+        return ""
+
+
+def load_agent_config() -> str:
+    path = app_dir / "agent_config.txt"
+    if path.exists():
+        return path.read_text(encoding="utf-8").strip()
+    return ""
+
+
+def _list_viewable_docs(root: Path) -> dict[str, Path]:
+    skip_dirs = {
+        ".git",
+        ".venv",
+        ".idea",
+        ".vscode",
+        "__pycache__",
+        ".pytest_cache",
+        "node_modules",
+    }
+    docs: list[tuple[str, Path]] = []
+    for p in root.rglob("*"):
+        if not p.is_file():
+            continue
+        if p.suffix.lower() not in {".md", ".txt"}:
+            continue
+        rel = p.relative_to(root)
+        if any(part in skip_dirs for part in rel.parts):
+            continue
+        rel_str = rel.as_posix()
+        docs.append((rel_str, p))
+
+    # Thứ tự khoa học: theo đường dẫn tương đối (thư mục -> tên file).
+    docs.sort(key=lambda x: x[0].lower())
+    return {label: path for label, path in docs}
+
+
+doc_paths = _list_viewable_docs(app_dir)
+if not doc_paths:
+    fallback = app_dir / "README.md"
+    doc_paths = {"README.md": fallback} if fallback.is_file() else {}
+
+with st.expander("Tài liệu (chỉ xem & copy)", expanded=False):
+    st.caption("Hiển thị toàn bộ file `.md` và `.txt` có thật trong repo (đã lọc thư mục hệ thống).")
+    if not doc_paths:
+        st.info("Không tìm thấy file `.md` hoặc `.txt` nào để xem.")
+    else:
+        doc_choice = st.selectbox(
+            "Chọn tài liệu để xem",
+            list(doc_paths.keys()),
+            index=0,
+        )
+        selected_path = doc_paths[doc_choice]
+        selected_content = _read_text_file(selected_path)
+
+        if not selected_content:
+            st.info(f"Không đọc được nội dung từ `{doc_choice}`.")
+        else:
+            lang = "markdown" if selected_path.suffix.lower() == ".md" else "text"
+            st.code(selected_content, language=lang)
+
+brand_title, brand_message = get_ui_branding_lines()
+if brand_title:
+    st.markdown(f"<div style='text-align:center; font-size: 2rem; font-weight: 700; line-height: 1.2'>{brand_title}</div>", unsafe_allow_html=True)
+if brand_message:
+    st.markdown(f"<div style='text-align:center; opacity: 0.85; margin-top: 0.25rem'>{brand_message}</div>", unsafe_allow_html=True)
+
+# -- Tải nội dung cấu hình --
+agent_config = load_agent_config()
+system_prompt_base = get_system_prompt()
+if agent_config:
+    system_prompt_base = agent_config + "\n\n" + system_prompt_base
+knowledge_text = load_all_knowledge()
+greeting = get_greeting()
+@st.cache_resource
+def _ensure_knowledge_index() -> bool:
+    try:
+        build_knowledge_index()
+        return True
+    except Exception:
+        return False
+
+_ensure_knowledge_index()
+
+
+def _compact_knowledge(text: str, max_chars: int = 2500) -> str:
+    text = (text or "").strip()
+    if not text:
+        return ""
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    compact = "\n".join(lines)
+    if len(compact) <= max_chars:
+        return compact
+    return compact[:max_chars].rsplit("\n", 1)[0].strip()
+
+
+knowledge_compact = _compact_knowledge(knowledge_text)
+
+# Gộp System Prompt và Knowledge (thiếu file knowledge vẫn chat được theo kiến thức chung)
+if knowledge_compact:
+    full_system_prompt = f"{system_prompt_base}\n\n[KIẾN THỨC BỔ SUNG]\n{knowledge_compact}"
+else:
+    full_system_prompt = (
+        f"{system_prompt_base}\n\n"
+        "[KIẾN THỨC BỔ SUNG]\n"
+        "(Chưa có file kiến thức trong thư mục knowledge. Bạn có thể trả lời theo kiến thức chung.)"
+    )
+
+
+def _is_document_lookup_question(text: str) -> bool:
+    t = text.lower().strip()
+
+    # Chỉ trigger khi có ý định RÕ RÀNG tra cứu
+    strong_keywords = [
+        "tài liệu",
+        "tra cứu",
+        "xem file",
+        "mở file",
+        "đọc file",
+    ]
+
+    return any(k in t for k in strong_keywords)
+
+
+def _extract_selected_doc(user_text: str, candidates: list[dict]) -> dict | None:
+    text = user_text.strip().lower()
+
+    if len(candidates) == 1:
+        return candidates[0]
+
+    num_match = re.search(r"\b([1-9][0-9]?)\b", text)
+    if num_match:
+        idx = int(num_match.group(1)) - 1
+        if 0 <= idx < len(candidates):
+            return candidates[idx]
+
+    for doc in candidates:
+        file_name = doc.get("file_name", "").lower()
+        title = doc.get("title", "").lower()
+        if file_name and file_name in text:
+            return doc
+        if title and title in text:
+            return doc
+    return None
+
+
+def _quick_reply(user_text: str) -> str | None:
+    t = (user_text or "").strip().lower()
+    if not t:
+        return None
+
+    greeting_phrases = {
+        "hi",
+        "hello",
+        "chào",
+        "xin chào",
+        "alo",
+        "hey",
+        "chào bạn",
+        "chao ban",
+    }
+    greeting_tokens = {"hi", "hello", "chào", "chao", "alo", "hey"}
+    thanks = {"cảm ơn", "cam on", "thanks", "thank you", "ok", "oke", "okela"}
+    words = [w for w in re.split(r"\s+", t) if w]
+
+    # Câu chào rất ngắn: trả lời tức thì để tránh call LLM chậm/timeout.
+    if t in greeting_phrases or (len(words) <= 4 and any(w in greeting_tokens for w in words)):
+        return (
+            "Chào bạn. Mình hỗ trợ nhanh 3 việc:\n"
+            "- Triển khai app Streamlit từng bước\n"
+            "- Chỉnh `prompts/knowledge/database`\n"
+            "- Tra cứu tài liệu khi bạn ghi rõ: `tra cứu tài liệu ...`"
+        )
+    identity_patterns = [
+        "bạn là ai",
+        "ban la ai",
+        "ai tạo ra bạn",
+        "ai tao ra ban",
+        "bạn từ đâu",
+        "ban tu dau",
+        "của ai",
+        "cua ai",
+    ]
+    if any(p in t for p in identity_patterns):
+        return (
+            "Tôi là trợ lý AI trên bộ mẫu do ledacchien.com (Lê Đắc Chiến) hướng dẫn triển khai.\n"
+            "Tôi hỗ trợ bạn tạo và tùy chỉnh AI Agent Streamlit theo từng bước.\n"
+            "Cần hỗ trợ sâu: ledacchien.com · ĐT 0918659493."
+        )
+    if t in thanks:
+        return "Rất vui được hỗ trợ. Bạn cần mình làm tiếp bước nào?"
+    return None
+
+
+# -- Khởi tạo Client LLM --
+@st.cache_resource
+def get_llm():
+    return LLMClient()
+
+llm_client = get_llm()
+
+# -- Quản lý State Lịch sử Trò chuyện --
+if "messages" not in st.session_state:
+    st.session_state.messages = []
+    # Thêm câu chào mừng vào lịch sử dưới dạng tin nhắn của trợ lý
+    if greeting:
+        st.session_state.messages.append({"role": "assistant", "content": greeting, "provider": "app"})
+if "pending_docs" not in st.session_state:
+    st.session_state.pending_docs = []
+
+# -- Hiển thị Lịch sử Trò chuyện --
+for msg in st.session_state.messages:
+    with st.chat_message(msg["role"]):
+        st.markdown(msg["content"])
+        if msg.get("role") == "assistant":
+            p = str(msg.get("provider") or "app").lower()
+            if p == "groq":
+                badge = "<span style='padding:2px 8px;border-radius:999px;background:#E3F2FD;color:#1565C0;font-weight:700;font-size:12px'>Groq</span>"
+            elif p in ("openai", "gpt", "chatgpt"):
+                badge = "<span style='padding:2px 8px;border-radius:999px;background:#E8F5E9;color:#2E7D32;font-weight:700;font-size:12px'>GPT</span>"
+            elif p == "gemini":
+                badge = "<span style='padding:2px 8px;border-radius:999px;background:#F3E5F5;color:#6A1B9A;font-weight:700;font-size:12px'>Gemi</span>"
+            elif p == "app":
+                badge = "<span style='padding:2px 8px;border-radius:999px;background:#ECEFF1;color:#37474F;font-weight:700;font-size:12px'>App</span>"
+            else:
+                badge = ""
+            if badge:
+                st.markdown(badge, unsafe_allow_html=True)
+
+# -- Khung Nhập Liệu --
+if prompt := st.chat_input("Hỏi tôi bất cứ điều gì..."):
+    # Thêm câu hỏi của người dùng vào lịch sử và hiển thị
+    st.chat_message("user").markdown(prompt)
+    st.session_state.messages.append({"role": "user", "content": prompt})
+
+    # Gọi AI để lấy phản hồi
+    with st.chat_message("assistant"):
+        with st.spinner("Đang suy nghĩ..."):
+            try:
+                quick = _quick_reply(prompt)
+                if quick is not None and not st.session_state.pending_docs:
+                    st.markdown(quick)
+                    st.session_state.messages.append({"role": "assistant", "content": quick, "provider": "app"})
+                # Nếu đang có danh sách tài liệu chờ chọn, ưu tiên xử lý lựa chọn của người dùng.
+                elif st.session_state.pending_docs:
+                    selected = _extract_selected_doc(prompt, st.session_state.pending_docs)
+                    if not selected:
+                        options = []
+                        for i, d in enumerate(st.session_state.pending_docs, start=1):
+                            options.append(f"{i}. `{d['file_name']}` - {d['title']}")
+                        response = (
+                            "Tôi đang chờ bạn chọn tài liệu để tiết kiệm token.\n\n"
+                            "Bạn hãy trả lời theo số thứ tự hoặc tên file:\n"
+                            + "\n".join(options)
+                            + "\n\nSau đó ghi thêm: bạn muốn tôi tập trung vào phần nào của văn bản đó."
+                        )
+                        st.markdown(response)
+                        st.session_state.messages.append({"role": "assistant", "content": response, "provider": "app"})
+                    else:
+                        selected_content = load_doc_content(selected["file_name"])
+                        if not selected_content.strip():
+                            selected_content = (
+                                "(Nội dung file trống hoặc không đọc được. Hãy trả lời theo kiến thức chung nếu cần.)"
+                            )
+                        focused_prompt = (
+                            f"{system_prompt_base}\n\n"
+                            "[TÀI LIỆU ĐANG ĐƯỢC CHỌN]\n"
+                            f"Tên file: {selected['file_name']}\n"
+                            f"Tiêu đề: {selected['title']}\n\n"
+                            f"{selected_content}"
+                        )
+                        history = st.session_state.messages[-6:-1]
+                        meta = llm_client.ask_with_meta(
+                            system_prompt=focused_prompt,
+                            history=history,
+                            question=prompt,
+                        )
+                        response = meta["text"]
+                        st.session_state.pending_docs = []
+                        st.markdown(response)
+                        st.session_state.messages.append({"role": "assistant", "content": response, "provider": meta.get("provider")})
+                else:
+                    # Tra cứu SQL: tối đa 3 ứng viên (chỉ metadata). Nội dung file chỉ đọc 1 file khi bạn chọn.
+                    if _is_document_lookup_question(prompt):
+                        doc_matches, pick_source = suggest_docs_fallback_titles(prompt)
+                        if doc_matches:
+                            # Bỏ re-rank bằng AI để tiết kiệm quota — giữ nguyên thứ tự SQL
+                            st.session_state.pending_docs = doc_matches
+                            lines = []
+                            for i, d in enumerate(doc_matches, start=1):
+                                lines.append(
+                                    f"{i}. `{d['file_name']}` - {d['title']}\n"
+                                    f"   - Mô tả: {d['description']}\n"
+                                    f"   - Tóm tắt: {d['preview']}"
+                                )
+                            if pick_source == "strict":
+                                head = (
+                                    f"Tôi đã tra cứu SQL và chọn tối đa {MAX_DOC_CANDIDATES} văn bản phù hợp "
+                                    "(chỉ hiển thị tiêu đề/tóm tắt, chưa nạp toàn bộ nội dung).\n\n"
+                                )
+                            elif pick_source == "relaxed":
+                                head = (
+                                    "Không có khớp chính xác; tôi thử tìm lỏng hơn (từ ngắn + từ đồng nghĩa) "
+                                    f"và gợi ý tối đa {MAX_DOC_CANDIDATES} tiêu đề gần nhất.\n\n"
+                                )
+                            else:
+                                head = (
+                                    "Không khớp từ khóa trong thư viện; đây là "
+                                    f"{len(doc_matches)} gợi ý đầu tiên trong danh mục để bạn chọn.\n\n"
+                                )
+                            response = (
+                                head
+                                + "\n".join(lines)
+                                + "\n\nBạn quan tâm văn bản nào? Trả lời số thứ tự hoặc tên file, "
+                                  "và nói rõ bạn muốn hỏi phần gì (chỉ sau đó tôi mới nạp đầy đủ **một** file đã chọn)."
+                            )
+                            st.markdown(response)
+                            st.session_state.messages.append({"role": "assistant", "content": response, "provider": "app"})
+                        else:
+                            history = st.session_state.messages[-6:-1]
+                            meta = llm_client.ask_with_meta(
+                                system_prompt=full_system_prompt,
+                                history=history,
+                                question=prompt,
+                            )
+                            response = meta["text"]
+                            st.markdown(response)
+                            st.session_state.messages.append({"role": "assistant", "content": response, "provider": meta.get("provider")})
+                    else:
+                        # Lấy 6 tin nhắn gần nhất làm ngữ cảnh
+                        history = st.session_state.messages[-6:-1]
+                        meta = llm_client.ask_with_meta(
+                            system_prompt=full_system_prompt,
+                            history=history,
+                            question=prompt,
+                        )
+                        response = meta["text"]
+                        st.markdown(response)
+                        st.session_state.messages.append({"role": "assistant", "content": response, "provider": meta.get("provider")})
+            except Exception as e:
+                # Nếu tất cả đều lỗi (kể cả fallback), in ra thông báo lỗi nhẹ nhàng
+                st.error(f"Xin lỗi, có sự cố kỹ thuật xảy ra. Vui lòng thử lại sau. Chi tiết: {str(e)}")
+                fallback_msg = get_fallback_prompt()
+                if fallback_msg:
+                    st.info(fallback_msg)
+
+
+--------------------------------------------------------------------------------
+📄 FILE: context_2026-04-10_14-02-01.txt
+--------------------------------------------------------------------------------
+
+
+
+--------------------------------------------------------------------------------
+📄 FILE: huong_dan_nhanh.txt
+--------------------------------------------------------------------------------
+CẤU HÌNH AI AGENT — TÓM TẮT NHANH (đọc ~1 phút)
+
+Lưu ý: `app.py` chỉ điều khiển giao diện và đọc file cấu hình — **không** ghi cứng vai trò AI trong code.
+
+--- ĐỔI VAI TRÒ / TÍNH CÁCH AI AGENT — SỬA FILE NÀO? ---
+
+Bắt buộc (ảnh hưởng trực tiếp tới cách AI trả lời trên app):
+  • prompts/prompts.txt  → khối ### system_prompt.txt (vai trò, luật), ### greeting.txt, tùy chọn ### fallback_prompt.txt
+  • knowledge/knowledge.txt  → nội dung nền AI luôn “mang theo” mỗi lần chat
+
+Nên chỉnh cùng lúc (nhất quán giao diện & thông điệp sản phẩm):
+  • ui/branding.txt  → tiêu đề + dòng phụ trên màn hình (KHÔNG vào prompt AI)
+  • prompts/prompts.txt  → khối ### ten_thuong_hieu.txt (nếu bạn dùng nó ở đâu đó; app mẫu hiển thị branding từ ui/branding.txt)
+
+Nếu vai trò mới cần quy trình / tài liệu dài:
+  • database/*.txt  → thêm hoặc sửa file; hỏi trong chat kiểu “tra cứu tài liệu …”
+  • database/danh_sach_tu_khoa_tim_kiem_dong_nghia.txt  → thêm từ đồng nghĩa cho từ khóa mới
+  • Nhân bản bộ code làm AI Agent / repo riêng: đọc `knowledge/knowledge.txt` (tóm tắt); tra cứu chi tiết `database/nhan_ban_bo_code_cho_ai_agent_rieng.txt`
+
+Không bắt buộc cho đổi vai trò AI (đọc người, không tự nạp vào LLM):
+  • docs/*.md  → hướng dẫn Markdown trên GitHub/IDE; xem docs/README.md (thiếu/xóa cả thư mục docs vẫn không làm vỡ app)
+  • docs/huong_dan_dung_chatgpt.md  → prompt mẫu dùng ChatGPT soạn/chỉnh tài liệu, đồng bộ knowledge/database
+  • README.md  → giới thiệu repo, bước deploy No-Code
+
+Sau khi sửa: Commit & Push (GitHub Desktop).
+
+--- CẤU HÌNH CƠ BẢN (như cũ) ---
+
+1) Chỉnh AI nói gì, chào thế nào
+   → Mở prompts/prompts.txt (các khối ### system_prompt.txt, greeting.txt, ...).
+
+2) Cho AI “học” nội dung luôn có trong đầu
+   → Mở knowledge/knowledge.txt (hoặc nhiều file .txt trong knowledge/ tùy code đang dùng).
+
+3) Tài liệu tra cứu theo từ khóa (chỉ mở 1 file khi bạn chọn — tiết kiệm token)
+   → Thư mục database/: thêm file .txt theo chủ đề; từ đồng nghĩa ở
+     database/danh_sach_tu_khoa_tim_kiem_dong_nghia.txt
+   → Chi tiết: database/huong_dan.txt
+
+4) Chữ trên màn hình (không đưa vào AI)
+   → ui/branding.txt
+
+5) Sau khi sửa file: Commit & Push (GitHub Desktop) để bản deploy Streamlit cập nhật.
+
+Tra cứu trong app: hỏi chủ đề trong `database/` (tối đa 3 gợi ý, chọn 1 file để xem chi tiết).
+
+Khóa học đầy đủ: https://ledacchien.com
+
+
+--------------------------------------------------------------------------------
+📄 FILE: requirements.txt
+--------------------------------------------------------------------------------
+streamlit
+python-dotenv
+google-generativeai
+groq
+openai
+
+
+--------------------------------------------------------------------------------
+📄 FILE: .devcontainer\devcontainer.json
+--------------------------------------------------------------------------------
+{
+  "name": "Python 3",
+  // Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.11-bookworm",
+  "customizations": {
+    "codespaces": {
+      "openFiles": [
+        "README.md",
+        "app.py"
+      ]
+    },
+    "vscode": {
+      "settings": {},
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance"
+      ]
+    }
+  },
+  "updateContentCommand": "[ -f packages.txt ] && sudo apt update && sudo apt upgrade -y && sudo xargs apt install -y <packages.txt; [ -f requirements.txt ] && pip3 install --user -r requirements.txt; pip3 install --user streamlit; echo '✅ Packages installed and Requirements met'",
+  "postAttachCommand": {
+    "server": "streamlit run app.py --server.enableCORS false --server.enableXsrfProtection false"
+  },
+  "portsAttributes": {
+    "8501": {
+      "label": "Application",
+      "onAutoForward": "openPreview"
+    }
+  },
+  "forwardPorts": [
+    8501
+  ]
+}
+
+
+--------------------------------------------------------------------------------
+📄 FILE: database\cau_hinh_api_key_groq_va_bien_moi_truong.txt
+--------------------------------------------------------------------------------
+CẤU HÌNH API KEY GROQ (VÀ TÙY CHỌN GEMINI) — FILE .ENV VÀ BIẾN MÔI TRƯỜNG
+
+Mục tiêu:
+- Chạy app local hoặc hiểu các biến cần điền trên Streamlit Secrets.
+
+Bước 1 — Lấy Groq API Key
+- Vào https://console.groq.com/keys → đăng nhập → **Create API Key**.
+- Copy chuỗi dạng `gsk_...`; không chia sẻ công khai.
+
+Bước 2 — Chạy trên máy (local)
+- Trong thư mục project, đổi tên `.env.example` thành `.env` (nếu có sẵn).
+- Mở `.env` bằng Notepad; điền:
+  GROQ_API_KEY="gsk_..."
+- Tùy chọn: GEMINI_API_KEY, OPENAI_API_KEY, LLM_PROVIDERS (xem `.env.example` trong repo).
+
+Bước 3 — Thứ tự gọi API (LLM_PROVIDERS)
+- Ví dụ: `LLM_PROVIDERS=groq,gemini` — hệ thống gọi Groq trước, lỗi thì thử Gemini.
+- Chỉnh trong `.env` hoặc Secrets Streamlit.
+
+Bước 4 — Kiểm tra
+- Chạy `streamlit run app.py`; hỏi thử một câu. Nếu báo lỗi key: kiểm tra dấu ngoặc kép, khoảng trắng, và file `.env` nằm đúng thư mục gốc project.
+
+Lưu ý:
+- Free tier có giới hạn; khi hết quota app có thể báo lỗi — đợi hoặc đổi provider trong LLM_PROVIDERS.
+- Tài liệu lấy key Gemini/OpenAI xem thư mục `docs/` trong repo (nếu giảng viên cung cấp).
+
+Khóa học: **https://ledacchien.com**
+
+
+--------------------------------------------------------------------------------
+📄 FILE: database\danh_sach_tu_khoa_tim_kiem_dong_nghia.txt
+--------------------------------------------------------------------------------
+# Để AI Agent tìm kiếm thông minh hơn. Xem hướng dẫn tạo/cập nhật file này trong `database/huong_dan.txt`.
+
+cai dat: setup, huong dan cai dat, install
+trien khai: deploy, dua len cloud, streamlit cloud
+api key: khoa api, key, token
+loi: error, su co, bug
+bao mat: security, an toan, ma hoa
+tai lieu: van ban, document, noi dung
+huong dan: tutorial, chi dan, quy trinh
+github: tai khoan github, repo, repository, cong khai, public
+github desktop: clone, commit, push, keo code
+streamlit: streamlit cloud, share streamlit, deploy, secrets, community cloud
+groq: api key groq, console groq, gsk
+hoc vien: khoa hoc, thuc hanh, trien khai
+ledacchien: khoa hoc day du, ho tro chinh thuc, website khoa hoc
+nhan ban code: clone repo, copy project, fork, tao ai agent rieng, duplicate, nhan doi source
+email rieng: tai khoan moi, github moi, dang ky lai, streamlit account moi
+
+
+--------------------------------------------------------------------------------
+📄 FILE: database\goi_y_template_da_nganh.txt
+--------------------------------------------------------------------------------
+Gợi ý template đa ngành & high-conversion (bán / nhân bản nhanh)
+
+VÌ SAO KHÔNG NHỒI HẾT VÀO DATABASE?
+- Thư mục database/ được app đánh chỉ mục tra cứu SQL: nếu nhồi cả chục file mẫu spa/BĐS/… sẽ lẫn với tài liệu triển khai Streamlit và làm gợi ý file kém sạch.
+- Bộ mẫu ngành là tài liệu “copy–sửa–dán”, không phải quy trình chạy app.
+
+NÊN XEM Ở ĐÂU?
+- Thư mục: templates/ (mỗi ngành 4 file: agent_config, knowledge, prompts, branding).
+- Hướng dẫn copy từng bước: templates/_huong_dan_su_dung.txt
+- Bản tối ưu chốt lead/đặt lịch: templates/high_conversion/ (+ file flow theo ngành trong templates/high_conversion/flows/)
+
+CÁCH DÙNG SIÊU NGẮN
+1) Chọn ngành (vd: templates/spa/).
+2) Copy 4 file vào đúng vị trí gốc repo: agent_config.txt, knowledge/knowledge.txt, prompts/prompts.txt, ui/branding.txt.
+3) Sửa nội dung theo business → Commit → Push.
+
+Chi tiết và gói high-conversion: mở templates/_huong_dan_su_dung.txt.
+
+
+--------------------------------------------------------------------------------
+📄 FILE: database\huong_dan.txt
+--------------------------------------------------------------------------------
+TÓM TẮT (30 giây)
+- `database/` = tài liệu tra cứu; AI chỉ đọc đầy đủ **một** file sau khi bạn chọn (tối đa **3** gợi ý).
+- Đặt tên file mô tả chủ đề; dòng 1 = tiêu đề.
+- Từ đồng nghĩa: `danh_sach_tu_khoa_tim_kiem_dong_nghia.txt` (xem hướng dẫn trong file đó + phần 4 bên dưới).
+
+File mẫu thực hành hybrid (học viên): `nhan_ban_bo_code_cho_ai_agent_rieng.txt`, `quan_ly_tai_khoan_github_va_repo_cong_khai.txt`, `huong_dan_github_desktop_clone_commit_push.txt`, `trien_khai_streamlit_cloud_va_secrets.txt`, `cau_hinh_api_key_groq_va_bien_moi_truong.txt`, `phan_biet_knowledge_va_database_cho_hoc_vien.txt`.
+
+---
+
+THƯ MỤC DATABASE CHO TRA CỨU SQL
+
+Mục đích:
+- Thư mục `database/` chứa các file `.txt` phục vụ tra cứu nhanh bằng SQL.
+- Khác với `knowledge/` (nạp ngay từ đầu), các file trong `database/` chỉ nạp khi người dùng chọn văn bản cần xem.
+- Hệ thống dùng hybrid: SQL + normalize tiếng Việt + synonym + AI re-rank top-k.
+
+THIET LAP FILE TXT (DON GIAN)
+
+1) Tao file tai lieu trong thu muc `database/`
+- Vi du ten file:
+  - huong_dan_cai_dat_streamlit.txt
+  - quy_trinh_deploy_streamlit_cloud.txt
+  - loi_thuong_gap_api_key.txt
+
+2) Mau noi dung file (copy mau nay)
+--------------------------------------------------
+TIEU DE VAN BAN
+
+Muc tieu:
+- ...
+
+Các buoc chinh:
+1. ...
+2. ...
+3. ...
+
+Luu y:
+- ...
+--------------------------------------------------
+
+3) Quy tac dat ten de tim kiem tot
+- Dung ten mo ta chu de chinh.
+- Nen dung dau gach duoi `_` de ngan tu.
+- Han che ten qua ngan nhu `file1.txt`, `test.txt`.
+
+4) Cau hinh tu dong nghia
+- Dung file `database/danh_sach_tu_khoa_tim_kiem_dong_nghia.txt`.
+- Moi dong theo mau:
+  tu_khoa_chinh: tu_1, tu_2, tu_3
+- Vi du:
+  trien khai: deploy, streamlit cloud
+  loi: error, su co
+- Ghi chu: trong file dong nghia chi de du lieu + 1 dong nhac xem file huong dan nay.
+
+4.1) Them synonym bang ChatGPT (khuyen dung)
+- Moi khi ban them file `.txt` moi vao `database/`, nen them 1-3 dong synonym lien quan.
+- Cac buoc nhanh:
+  1. Liet ke cac file trong `database/` (tru `huong_dan.txt`, `danh_sach_tu_khoa_tim_kiem_dong_nghia.txt`).
+  2. Dan prompt mau ben duoi vao ChatGPT.
+  3. Copy ket qua va dan vao cuoi `database/danh_sach_tu_khoa_tim_kiem_dong_nghia.txt`.
+  4. Luu file, app se doc lai khi chay.
+
+Prompt mau cho ChatGPT (copy):
+--------------------------------------------------
+Toi co cac file tai lieu sau trong database:
+<dan danh sach file .txt vao day>
+
+Hay tao cho toi cac dong synonym de tim kiem tai lieu, theo dung dinh dang:
+tu_khoa_chinh: tu_1, tu_2, tu_3
+
+Yeu cau:
+- Viet khong dau
+- Ngan gon, dung ngu canh ky thuat
+- Moi chu de 1 dong
+- Khong giai thich them
+--------------------------------------------------
+
+Kiem tra truoc khi luu:
+- Da dung dau ":" sau tu khoa chinh chua?
+- Cac tu da tach bang dau phay chua?
+- Co trung lap qua nhieu dong khong?
+
+Luồng hoạt động:
+1. AI tìm file phù hợp trong `database/` bằng SQL theo tên và mô tả file.
+2. AI hỏi người dùng đang quan tâm văn bản nào.
+3. Chỉ khi người dùng chọn, AI mới nạp nội dung file đó để trả lời chi tiết.
+
+TAO NHANH FILE TXT TU DU LIEU THO BANG CHATGPT
+
+- Ban copy du lieu tho (note, docs, PDF OCR, web) va dua cho ChatGPT.
+- Dan prompt mau duoi day, sau do luu ket qua vao file `.txt` trong `database/`.
+
+Prompt mau (copy dung ngay):
+--------------------------------------------------
+Ban hay chuyen du lieu tho duoi day thanh tai lieu .txt cho AI tra cuu.
+
+YEU CAU BAT BUOC:
+1) Viet bang tieng Viet ro rang, ngan gon, khong lan man.
+2) Dau ra dung cau truc:
+- Dong 1: TIEU DE VAN BAN (viet in hoa)
+- Muc tieu:
+- Cac buoc chinh:
+- Luu y:
+3) Neu du lieu thieu, ghi "Chua co du lieu" thay vi tu bia.
+4) Giu thuat ngu ky thuat quan trong (API Key, Streamlit, Deploy...).
+5) Cuoi cung de xuat 1 ten file khong dau, dung `_`, duoi `.txt`.
+
+DU LIEU THO:
+<dan du lieu vao day>
+--------------------------------------------------
+
+Checklist truoc khi luu:
+- Tieu de co dung chu de chua?
+- Co du 3 phan: Muc tieu / Cac buoc chinh / Luu y chua?
+- Ten file co mo ta dung noi dung chua?
+
+
+--------------------------------------------------------------------------------
+📄 FILE: database\huong_dan_github_desktop_clone_commit_push.txt
+--------------------------------------------------------------------------------
+HƯỚNG DẪN GITHUB DESKTOP: CLONE, COMMIT, PUSH
+
+Mục tiêu:
+- Kéo code từ GitHub về máy, chỉnh sửa file .txt / prompts, rồi đẩy lại lên GitHub để Streamlit tự build lại app.
+
+Bước 1 — Cài đặt và đăng nhập
+- Tải GitHub Desktop: https://desktop.github.com/
+- Cài đặt → đăng nhập bằng tài khoản GitHub (Authorize khi được hỏi).
+
+Bước 2 — Clone repository
+- Trên web GitHub, vào repo → nút **Code** → copy URL (HTTPS).
+- GitHub Desktop: **File** → **Clone repository** → dán URL → chọn thư mục trên máy → **Clone**.
+
+Bước 3 — Chỉnh sửa file
+- Mở thư mục vừa clone bằng Explorer; sửa `knowledge/knowledge.txt`, `prompts/prompts.txt`, hoặc thêm file trong `database/`.
+- Quay lại GitHub Desktop: tab **Changes** sẽ liệt kê file thay đổi.
+
+Bước 4 — Commit
+- Ở góc dưới trái, ô **Summary**: gõ mô tả ngắn (ví dụ: "Cap nhat knowledge bao gia").
+- Bấm **Commit to main** (hoặc tên nhánh bạn đang dùng).
+
+Bước 5 — Push lên GitHub
+- Bấm **Push origin** (hoặc **Publish branch** nếu lần đầu).
+- Đợi xong; trên github.com/repo bạn sẽ thấy commit mới.
+
+Bước 6 — Streamlit tự cập nhật
+- Nếu app đã liên kết repo này trên share.streamlit.io, thường vài phút sau Streamlit sẽ rebuild.
+- Nếu không thấy cập nhật: vào dashboard app → **Reboot** hoặc kiểm tra log lỗi.
+
+Xử lý lỗi thường gặp:
+- **Authentication failed**: đăng xuất GitHub Desktop, đăng nhập lại; kiểm tra quyền truy cập repo.
+- **Merge conflict**: với học viên mới, nên chỉ sửa trên một máy hoặc luôn Pull trước khi sửa (khóa học nâng cao hơn trên ledacchien.com).
+
+Khóa học chi tiết: **https://ledacchien.com**
+
+
+--------------------------------------------------------------------------------
+📄 FILE: database\nhan_ban_bo_code_cho_ai_agent_rieng.txt
+--------------------------------------------------------------------------------
+NHÂN BẢN BỘ CODE — TẠO AI AGENT / REPO RIÊNG (CHECKLIST + CÂY THƯ MỤC)
+
+Mục tiêu: Bạn có một project Streamlit giống cấu trúc mẫu, repo và API key trên tài khoản của chính bạn.
+
+---
+
+PHẦN A — NÊN CÓ TRONG BẢN COPY / REPO MỚI
+
+- `app.py`
+- `requirements.txt` (bắt buộc cho Streamlit Cloud; nếu thiếu trong bản copy — tạo theo khóa học hoặc hướng dẫn triển khai)
+- `utils/` → toàn bộ file `.py` (ví dụ: `config.py`, `llm_client.py`, `prompt_loader.py`, `knowledge_loader.py`, `knowledge_sql.py`, `ui_loader.py`, `obf_text.py`)
+- `prompts/` → `prompts.txt` và các `huong_dan.txt` nếu có
+- `knowledge/` → `knowledge.txt` và các file `.txt` bạn muốn nạp nền
+- `database/` → các file `.txt` tra cứu + `danh_sach_tu_khoa_tim_kiem_dong_nghia.txt`
+- `ui/` → `branding.txt`, `huong_dan.txt`, …
+- `docs/` (tùy chọn) — Markdown cho người đọc, không bắt buộc để app chạy
+- `image/` (tùy chọn) — ví dụ `logo.png`, `.gitkeep`
+- Gốc repo: `README.md`, `huong_dan_nhanh.txt`, `.gitignore`, `.env.example`
+
+---
+
+PHẦN B — KHÔNG COPY HOẶC KHÔNG ĐẨY LÊN GIT
+
+- `__pycache__/` (mọi cấp) và `*.pyc`
+- `.env` (chứa secret local)
+- `.streamlit/secrets.toml` (secret trên máy — trên cloud dùng Secrets của Streamlit)
+- `.venv/`, `venv/`, `env/`, …
+- `database/*.db` (file SQLite index — có thể để app tái tạo)
+- Thư mục `.git/` của bản copy tay nếu bạn muốn repo sạch: xóa rồi `git init` và kết nối GitHub repo mới
+- Tùy chọn: `.devcontainer/`, `.cursorrules` (chỉ môi trường dev)
+
+---
+
+PHẦN C — CÂY THƯ MỤC THAM CHIẾU (NHÌN TỪ NGOÀI VÀO)
+
+Gốc project (ví dụ tên thư mục của bạn):
+```
+(tên_thu_muc)/
+├── app.py
+├── requirements.txt          ← cần cho deploy; tạo nếu thiếu
+├── README.md
+├── huong_dan_nhanh.txt
+├── .gitignore
+├── .env.example              ← mẫu biến môi trường, không chứa key thật
+├── utils/
+│   ├── *.py
+│   └── (không giữ __pycache__)
+├── prompts/
+├── knowledge/
+├── database/
+│   ├── *.txt
+│   └── (bỏ qua *.db khi đóng gói sạch)
+├── ui/
+├── docs/                     ← tùy chọn
+└── image/                    ← tùy chọn
+```
+
+Bên ngoài / ẩn thường **không** đưa vào Git:
+```
+.env
+.streamlit/secrets.toml
+__pycache__/
+.venv/ hoặc venv/
+```
+
+---
+
+PHẦN D — EMAIL & TÀI KHOẢN RIÊNG
+
+Dùng **một email (hoặc bộ tài khoản) riêng** để đăng ký và quản lý:
+- GitHub (tài khoản + repo của bạn)
+- Streamlit Community Cloud
+- Groq Console (API key)
+- Google AI Studio / Gemini (nếu dùng)
+
+Tránh dùng chung email demo của người khác để không lẫn quyền sở hữu repo, hóa đơn/quota, và rò rỉ key.
+
+---
+
+PHẦN E — GIỮ BẢN MẪU / KHÓA HỌC (HÀI HƯỚC NHẸ)
+
+Đừng vội “cho tôi nghỉ việc” sau khi copy code nhé — **giữ lại ledacchien.com và tài liệu khóa học** để tôi vẫn có thể **hướng dẫn bạn** từng bước tinh chỉnh. Bạn đang mượn khung; phần “tinh” nằm ở prompt, knowledge và thói quen triển khai.
+
+---
+
+PHẦN F — ĐỘNG VIÊN
+
+Hành trình này **rất đáng thử**: bạn **nhân bản** một khung chuẩn và **thay não** cho Agent của riêng mình (prompt, kiến thức, branding, tài liệu tra cứu). Mỗi lần sửa nhỏ rồi commit/push là một vòng tiến bộ — kiên trì vài vòng là bạn đã đi đúng kiểu người làm sản phẩm thật.
+
+Khóa học & hỗ trợ đầy đủ: https://ledacchien.com
+
+
+--------------------------------------------------------------------------------
+📄 FILE: database\phan_biet_knowledge_va_database_cho_hoc_vien.txt
+--------------------------------------------------------------------------------
+PHÂN BIỆT THƯ MỤC KNOWLEDGE VÀ DATABASE (FILE TXT) — THỰC HÀNH HYBRID
+
+Mục tiêu:
+- Biết chỗ đặt nội dung để AI “luôn nhớ” và chỗ đặt tài liệu dài chỉ mở khi tra cứu (tiết kiệm token + thực hành SQL).
+
+1) Thư mục knowledge/
+- File `knowledge.txt` (hoặc nhiều `.txt` tùy cấu hình code): nội dung được **ghép vào mỗi lần chat** (system prompt).
+- Dùng cho: FAQ ngắn, giới thiệu khóa học, quy tắc trả lời nền, dữ liệu cần AI luôn thấy (ví dụ bảng giá rút gọn).
+- Hạn chế: quá dài sẽ tốn token và chậm.
+
+2) Thư mục database/
+- Chứa các file `.txt` tài liệu **không** nạp hết vào mỗi lần chat.
+- App tìm theo từ khóa (SQL + normalize + đồng nghĩa), hiển thị tối đa **3** gợi ý; khi bạn **chọn một** file, AI mới đọc **đầy đủ** nội dung file đó.
+- Dùng cho: quy trình dài (GitHub, Streamlit, hướng dẫn từng bước), tài liệu tham khảo dày.
+
+3) File danh_sach_tu_khoa_tim_kiem_dong_nghia.txt
+- Mỗi dòng: `tu_khoa: dong_nghia1, dong_nghia2` (không dấu khuyến nghị).
+- Giúp người dùng gõ “deploy” vẫn tìm được tài liệu “triển khai”.
+
+4) Cách hỏi trong app để kích hoạt tra cứu database
+- Dùng từ gợi ý: **tài liệu**, **tra cứu**, **file**, **hướng dẫn**, **nội dung**…
+- Ví dụ: “Tôi muốn tra cứu tài liệu về GitHub Desktop” hoặc “Hướng dẫn deploy Streamlit”.
+
+5) Thực nghiệm cho học viên
+- Thêm file `.txt` mới vào `database/` với dòng đầu là **tiêu đề rõ**.
+- Thêm vài dòng đồng nghĩa trong `danh_sach_tu_khoa_tim_kiem_dong_nghia.txt`.
+- Push lên GitHub; trên app deployed hỏi thử để xem danh sách gợi ý.
+
+Tài liệu đầy đủ trong repo: `database/huong_dan.txt`. Khóa học: **https://ledacchien.com**
+
+
+--------------------------------------------------------------------------------
+📄 FILE: database\quan_ly_tai_khoan_github_va_repo_cong_khai.txt
+--------------------------------------------------------------------------------
+QUẢN LÝ TÀI KHOẢN GITHUB VÀ REPO CÔNG KHAI (CHO STREAMLIT CLOUD)
+
+Mục tiêu:
+- Có tài khoản GitHub để lưu mã nguồn và liên kết Streamlit Community Cloud.
+- Repo chứa app AI Agent thường cần ở chế độ công khai (public) nếu dùng tier miễn phí của Streamlit (theo chính sách từng thời điểm — kiểm tra lại trên streamlit.io).
+
+Bước 1 — Đăng ký GitHub
+- Truy cập https://github.com và tạo tài khoản (email, mật khẩu mạnh).
+- Xác minh email nếu GitHub yêu cầu.
+- Ghi nhớ username; đây là đường dẫn repo dạng github.com/username/ten-repo.
+
+Bước 2 — Tạo repository mới
+- Đăng nhập GitHub → dấu **+** → **New repository**.
+- Đặt tên repo (ví dụ: hoc-vien-ai-agent).
+- Chọn **Public** nếu bạn sẽ deploy Streamlit free và cần repo công khai.
+- Có thể bật **Add a README** để repo không rỗng; sau này GitHub Desktop vẫn clone/push bình thường.
+
+Bước 3 — Chuẩn bị đưa code lên
+- Trên máy tính, sau khi có thư mục code (clone bằng GitHub Desktop), mọi thay đổi file sẽ được **Commit** rồi **Push** lên GitHub.
+- Không commit file `.env` chứa API key thật (nên có `.gitignore`); trên Streamlit dùng **Secrets** thay vì đẩy key lên repo.
+
+Bước 4 — Liên kết với Streamlit (tóm tắt)
+- Streamlit Cloud đăng nhập bằng GitHub → chọn repo → chỉ định file chính `app.py`.
+- Chi tiết deploy xem tài liệu **triển khai Streamlit Cloud** trong cùng thư mục database.
+
+Lưu ý:
+- Nếu bạn không muốn repo public, cần xem gói Streamlit/GitHub phù hợp (có thể phải trả phí).
+- Hỗ trợ sâu và cập nhật theo từng khóa: **https://ledacchien.com**
+
+
+--------------------------------------------------------------------------------
+📄 FILE: database\trien_khai_streamlit_cloud_va_secrets.txt
+--------------------------------------------------------------------------------
+TRIỂN KHAI STREAMLIT COMMUNITY CLOUD VÀ CẤU HÌNH SECRETS
+
+Mục tiêu:
+- Đưa app `app.py` lên Internet miễn phí (tier Community) và cấu hình API key an toàn qua Secrets — không dán key vào code.
+
+Điều kiện trước:
+- Repo trên GitHub đã có code (có `app.py`, `requirements.txt`, thư mục `utils`, v.v.).
+- Tài khoản Streamlit: https://share.streamlit.io — đăng nhập **Continue with GitHub**.
+
+Bước 1 — Tạo app mới
+- Streamlit Cloud → **New app**.
+- **Repository**: chọn repo và nhánh (thường `main`).
+- **Main file path**: gõ `app.py`.
+- **App URL**: có thể đổi phần cuối (nếu còn trống).
+
+Bước 2 — Advanced settings → Secrets
+- Trước khi bấm Deploy lần đầu (hoặc sau khi tạo app): mở **Settings** của app → **Secrets**.
+- Dán nội dung tương tự file `.env` trên máy, ví dụ:
+  GROQ_API_KEY="gsk_..."
+  GEMINI_API_KEY="..."   (nếu dùng)
+  LLM_PROVIDERS=groq,gemini
+- Lưu **Save**. Không chia sẻ screenshot Secrets công khai.
+
+Bước 3 — Deploy và kiểm tra
+- Bấm **Deploy** / đợi build xong.
+- Mở URL app; thử chat. Nếu lỗi xác thực API: kiểm tra lại tên biến trong Secrets trùng với `utils/config.py` / `.env.example`.
+
+Bước 4 — Cập nhật sau khi Push GitHub
+- Mỗi lần Push từ GitHub Desktop, Streamlit thường tự pull và redeploy.
+- Nếu treo: **Manage app** → **Reboot app**.
+
+Bước 5 — Ghi chú bảo mật (học viên)
+- Repo public: không để file `.env` thật trong repo (dùng `.gitignore`).
+- Secrets chỉ tồn tại trên Streamlit, không nằm trong GitHub.
+
+Troubleshooting nhanh:
+- Log lỗi đỏ trên Streamlit: đọc dòng cuối — thường là thiếu package (thêm vào `requirements.txt` rồi Push) hoặc sai key.
+
+Hỗ trợ triển khai theo khóa học: **https://ledacchien.com** — ĐT: 0918659493
+
+
+--------------------------------------------------------------------------------
+📄 FILE: docs\README.md
+--------------------------------------------------------------------------------
+# Thư mục `docs/` — hướng dẫn cho người (không tự nạp vào AI)
+
+Các file **Markdown** ở đây dùng để **đọc trên GitHub** hoặc trong IDE. **Ứng dụng Streamlit không tự đọc** `docs/*.md` đưa vào cuộc trò chuyện với LLM.
+
+**An toàn khi thiếu file:** Xóa hoặc không có cả thư mục `docs/` thì app vẫn chạy. Trong giao diện app, mục *Tài liệu* chỉ liệt kê các file **thực sự tồn tại**; file không có sẽ không hiện trong danh sách.
+
+| File | Nội dung |
+|------|----------|
+| [huong_dan_dung_chatgpt.md](huong_dan_dung_chatgpt.md) | **Prompt mẫu** dùng ChatGPT soạn/chỉnh tài liệu, đồng bộ sang `knowledge/` hoặc `database/` |
+| [setup_streamlit.md](setup_streamlit.md) | Deploy lên Streamlit Cloud, Secrets, gợi ý nhiều API |
+| [get_groq_key.md](get_groq_key.md) | Lấy Groq API Key |
+| [get_gemini_key.md](get_gemini_key.md) | Lấy Gemini API Key |
+
+**Liên hệ với phần AI trong app**
+
+- Muốn AI **trả lời theo** nội dung tương tự: hãy tóm tắt/rút gọn rồi đưa vào `knowledge/knowledge.txt` hoặc tạo file `.txt` trong `database/` (tra cứu theo từ khóa).
+- `docs/` giữ vai trò **tài liệu song song** (định dạng đẹp, đọc ngoài app); trùng lặp một phần với các file dài trong `database/` là có chủ đích (một bên cho đọc repo, một bên cho thực hành hybrid trong chat).
+
+Xem thêm: `huong_dan_nhanh.txt` ở gốc repo (mục “Đổi vai trò AI Agent”).
+
+
+--------------------------------------------------------------------------------
+📄 FILE: docs\get_gemini_key.md
+--------------------------------------------------------------------------------
+# Hướng dẫn lấy API Key của Gemini
+
+Gemini được cung cấp bởi Google, có bậc dùng miễn phí thông qua AI Studio. Chúng ta dùng nó làm hệ thống dự phòng khi xảy ra lỗi.
+
+1. Truy cập [Google AI Studio](https://aistudio.google.com/).
+2. Đăng nhập bằng tài khoản Google.
+3. Ở menu bên trái, chọn **"Get API key"** hoặc **"Create API Key"**.
+4. Chọn một Project hiện tại của bạn hoặc nhấp "Create API key in new project".
+5. Copy key vừa tạo ra.
+6. Dán vào file `.env` tại biến `GEMINI_API_KEY`.
+
+**ChatGPT:** không tạo được API key thật; chỉ giúp soạn hướng dẫn hoặc checklist — xem [huong_dan_dung_chatgpt.md](huong_dan_dung_chatgpt.md).
+
+---
+> 🏆 **Sản phẩm bản quyền thuộc về [ledacchien.com](https://ledacchien.com) - ĐT: 0918659493**
+
+
+--------------------------------------------------------------------------------
+📄 FILE: docs\get_groq_key.md
+--------------------------------------------------------------------------------
+# Hướng dẫn lấy API Key của Groq
+
+Groq đang cung cấp API cho các model nội bộ với tốc độ suy luận cực nhanh và có bậc dùng miễn phí.
+
+1. Truy cập trang web: [console.groq.com](https://console.groq.com/).
+2. Đăng nhập bằng Google hoặc tài khoản email của bạn.
+3. Trong giao diện Console, nhìn ở menu trái, tìm mục **"API Keys"**.
+4. Nhấp vào **"Create API Key"**. Đặt tên tùy ý (ví dụ: "AI_Agent_Streamlit").
+5. Copy cái key vừa được tạo ra. CHÚ Ý: Key này sẽ chỉ hiển thị 1 lần duy nhất, hãy gửi bảo mật.
+6. Lấy Key này dán vào file `.env` hoặc phần `Secrets` trên Streamlit cho cấu hình `GROQ_API_KEY`.
+
+**ChatGPT:** không tạo được API key thật; chỉ dùng để giải thích bước hoặc kiểm tra bạn đã dán đúng biến `GROQ_API_KEY` chưa — xem thêm [huong_dan_dung_chatgpt.md](huong_dan_dung_chatgpt.md).
+
+---
+> 🏆 **Sản phẩm bản quyền thuộc về [ledacchien.com](https://ledacchien.com) - ĐT: 0918659493**
+
+
+--------------------------------------------------------------------------------
+📄 FILE: docs\huong_dan_dung_chatgpt.md
+--------------------------------------------------------------------------------
+# Dùng ChatGPT để soạn / chỉnh tài liệu (docs, knowledge, database)
+
+Các file trong `docs/` là **Markdown đọc trên GitHub**. ChatGPT **không** tự đưa nội dung vào app; sau khi soạn xong, bạn **copy** vào đúng file trong repo (hoặc vào `knowledge/`, `database/` nếu muốn AI trong app bám theo).
+
+---
+
+## 1) Tạo bản checklist deploy từ ghi chú lộn xộn
+
+Dán prompt sau vào ChatGPT, thay phần trong `<>`:
+
+```
+Tôi đang deploy app Streamlit + Python, entry là app.py, API trong Secrets.
+Dưới đây là ghi chú thô của tôi:
+<dán ghi chú>
+
+Hãy xuất ra:
+1) Checklist 7–10 bước ngắn gọn, đánh số, tiếng Việt.
+2) Cảnh báo 3 lỗi thường gặp (Secrets, nhánh main, requirements.txt).
+Không thêm lời dẫn dài; chỉ xuất nội dung để tôi dán vào file Markdown.
+```
+
+---
+
+## 2) Viết lại cho đúng “giọng hướng dẫn học viên No-Code”
+
+```
+Hãy viết lại đoạn sau thành hướng dẫn cho người không biết code, tiếng Việt, ngắn gọn, bullet:
+<dán đoạn từ setup_streamlit.md hoặc tài liệu của bạn>
+
+Giữ đúng các bước kỹ thuật; không bịa thêm bước mới.
+```
+
+---
+
+## 3) Đồng bộ nội dung sang `knowledge/knowledge.txt` (AI luôn đọc)
+
+```
+Dưới đây là tài liệu Markdown về deploy Streamlit:
+<dán nội dung>
+
+Hãy rút gọn còn khoảng 40–60 dòng, dạng plain text / markdown đơn giản, có tiêu đề IN HOA và bullet.
+Mục tiêu: tôi dán vào knowledge/knowledge.txt để AI Agent trả lời theo.
+Nếu thiếu thông tin, ghi [CẦN BỔ SUNG] thay vì bịa.
+```
+
+---
+
+## 4) Đồng bộ sang một file `.txt` trong `database/` (tra cứu theo từ khóa)
+
+```
+Hãy chuyển nội dung sau thành một tài liệu .txt cho học viên:
+- Dòng 1: TIÊU ĐỀ IN HOA (mô tả chủ đề file).
+- Mục tiêu / Các bước / Lưu ý.
+- Cuối cùng đề xuất tên file không dấu, ví dụ: huong_dan_xyz.txt
+
+Nội dung nguồn:
+<dán Markdown hoặc ghi chú>
+```
+
+Sau đó lưu file vào thư mục `database/` và (tuỳ chọn) thêm dòng đồng nghĩa trong `database/danh_sach_tu_khoa_tim_kiem_dong_nghia.txt`.
+
+---
+
+## 5) Sinh thêm từ khóa đồng nghĩa cho file `danh_sach_tu_khoa_tim_kiem_dong_nghia.txt`
+
+```
+Tôi có các file trong database/:
+<liệt kê tên file .txt>
+
+Hãy tạo các dòng định dạng: tu_khoa_chinh: tu1, tu2, tu3
+- Viết không dấu, ngắn, đúng ngữ cảnh kỹ thuật.
+- Mỗi chủ đề một dòng; không giải thích thêm.
+```
+
+---
+
+## Lưu ý
+
+- **Không** dán API key thật vào ChatGPT nếu bạn không tin tưởng kênh lưu trữ hội thoại.
+- Nội dung ChatGPT cần **đọc lại** trước khi commit; có thể sai với phiên bản Streamlit/Groq mới nhất — đối chiếu với [ledacchien.com](https://ledacchien.com) khi cần.
+
+---
+> **Bản quyền [ledacchien.com](https://ledacchien.com)** - ĐT: 0918659493
+
+
+--------------------------------------------------------------------------------
+📄 FILE: docs\setup_streamlit.md
+--------------------------------------------------------------------------------
+# Hướng dẫn Deploy lên Streamlit
+
+Để mọi người có thể dùng được AI Agent của bạn, bạn cần đưa nó lên Cloud. Streamlit Community Cloud cho phép làm điều này miễn phí.
+
+1. Bạn cần đưa source code lên một repository tren Github của mình (Publish).
+
+2. Truy cập [share.streamlit.io](https://share.streamlit.io/) và đăng nhập bằng tài khoản Github của bạn.
+
+3. Nhấp vào **"New app"**.
+
+4. Lựa chọn Repository mới tạo ở bước 1.
+
+5. Nhập tên nhánh chính (ví dụ: `main`) và chọn đường dẫn đến file chạy chính là `app.py`.
+
+6. Đây là bước CỰC KỲ QUAN TRỌNG: Nhấp vào **Advanced settings** và cấu hình **Secrets**.
+   Sao chép toàn bộ nội dung của file `.env` (chứa các API Key) và dán vào ô Secrets.
+
+7. Nhấp vào **Deploy** và đợi Streamlit cấp quyền và build ứng dụng của bạn. Xong!
+
+## Gợi ý: soạn / rút gọn bằng ChatGPT
+
+Nếu bạn muốn biến ghi chú cá nhân thành checklist hoặc bản hướng dẫn giống file này, mở **[huong_dan_dung_chatgpt.md](huong_dan_dung_chatgpt.md)** và copy các prompt mẫu (mục 1 và 2).
+
+## Cấu hình nhiều API (tự động fallback)
+
+Ứng dụng hỗ trợ khai báo **nhiều API** và sẽ gọi theo **thứ tự ưu tiên** bạn khai báo.
+
+- Nếu API đứng trước bị **lỗi**, **rate-limit**, hoặc **vượt quota miễn phí**, ứng dụng sẽ tự động chuyển sang API kế tiếp.
+- Ứng dụng vẫn chạy bình thường nếu bạn chỉ cấu hình **1 API**.
+
+Trong `Secrets` (hoặc `.env` khi chạy local), bạn có thể khai báo:
+
+- `LLM_PROVIDERS`: danh sách provider theo thứ tự ưu tiên, phân tách bởi dấu phẩy.
+  - Ví dụ: `groq,gemini` hoặc `groq,openai,gemini`
+- Các API key tương ứng:
+  - `GROQ_API_KEY=...`
+  - `GEMINI_API_KEY=...`
+  - `OPENAI_API_KEY=...` (tuỳ chọn; code mẫu không bắt buộc dùng GPT)
+- Model (tuỳ chọn):
+  - `MODEL_PRIMARY` (Groq), `MODEL_FALLBACK` (Gemini), `OPENAI_MODEL` (OpenAI)
+
+---
+> 🏆 **Sản phẩm bản quyền thuộc về [ledacchien.com](https://ledacchien.com) - ĐT: 0918659493**
+
+
+--------------------------------------------------------------------------------
+📄 FILE: image\.gitkeep
+--------------------------------------------------------------------------------
+
+
+
+--------------------------------------------------------------------------------
+📄 FILE: knowledge\huong_dan.txt
+--------------------------------------------------------------------------------
+TÓM TẮT (30 giây)
+- `knowledge.txt` = kiến thức nạp sẵn mỗi lần chat (sửa file này là đủ cho nhiều trường hợp).
+- Viết ngắn, bullet; tránh lặp footer/đoạn dài.
+- File `huong_dan.txt` chỉ để đọc, không nạp vào AI.
+
+---
+
+MỤC ĐÍCH THƯ MỤC `knowledge/`
+
+- File dùng cho AI nạp vào hệ thống: `knowledge.txt`
+  - Đây là toàn bộ “kiến thức bổ sung” đưa vào System Prompt.
+  - Bạn chỉ cần sửa nội dung trong file này để AI trả lời theo đúng tài liệu của bạn.
+
+- File này (`huong_dan.txt`) CHỈ để người dùng đọc hướng dẫn và KHÔNG được nạp vào hệ thống.
+
+CÁCH VIẾT ĐỂ TIẾT KIỆM TOKEN (NHƯNG VẪN THÔNG MINH)
+
+- Viết ngắn, rõ, ưu tiên bullet points.
+- Tránh lặp lại câu chữ/đoạn footer (vì nó bị nạp lặp vào prompt).
+- Nếu có nhiều chủ đề, tách bằng tiêu đề IN HOA và để 1 dòng trống giữa các phần.
+
+------------------------------------------------------------
+CẤU HÌNH NHIỀU API (TỰ ĐỘNG FALLBACK)
+------------------------------------------------------------
+
+- Ứng dụng có thể chạy với 1 API (chỉ cần khai báo 1 dòng API key) hoặc nhiều API.
+- Thứ tự ưu tiên gọi LLM được khai báo bằng biến `LLM_PROVIDERS` (phân tách bởi dấu phẩy):
+  - Ví dụ: `LLM_PROVIDERS=groq,gemini` hoặc `LLM_PROVIDERS=groq,openai,gemini`
+- Quy tắc:
+  - API/provider đứng trên sẽ được gọi trước.
+  - Nếu API đứng trước bị lỗi / rate-limit / vượt quota miễn phí thì hệ thống tự chuyển sang API tiếp theo.
+- Code mẫu mặc định KHÔNG bắt buộc dùng API của ChatGPT/GPT.
+  - Khách hàng có thể thử nghiệm thêm bằng cách thêm `OPENAI_API_KEY` và đưa `openai` vào `LLM_PROVIDERS`.
+
+------------------------------------------------------------
+HƯỚNG DẪN DÙNG CHATGPT ĐỂ TẠO/SỬA `knowledge/knowledge.txt`
+------------------------------------------------------------
+
+MỤC TIÊU
+- `knowledge/` là “tài liệu thật” để AI dựa vào trả lời.
+- Muốn AI trả lời đúng chuyên ngành, hãy đưa vào:
+  - định nghĩa dịch vụ/sản phẩm
+  - quy trình làm việc
+  - bảng giá/điều kiện/ngoại lệ
+  - câu hỏi thường gặp (FAQ)
+  - giới hạn tư vấn (những điều KHÔNG trả lời / cần chuyển người thật)
+
+NGUYÊN TẮC “KHÔNG LÀM AI KÉM THÔNG MINH”
+- Đừng nhồi quá dài. Viết đúng cái bạn muốn AI “bám”.
+- Dùng cấu trúc rõ: tiêu đề + bullet points + ví dụ ngắn.
+- Nếu thiếu dữ liệu, chừa chỗ để AI hỏi lại 1–2 câu (thay vì bịa).
+
+TEMPLATE ĐA DẠNG NGÀNH NGHỀ (GỢI Ý CẤU TRÚC)
+Bạn có thể dùng khung sau cho mọi lĩnh vực:
+
+1) GIỚI THIỆU NGẮN (1–3 dòng)
+2) DỊCH VỤ/SẢN PHẨM (danh sách + mô tả 1 dòng)
+3) QUY TRÌNH (3–7 bước)
+4) CHÍNH SÁCH (đổi trả, bảo hành, đặt lịch, thanh toán, huỷ lịch)
+5) GIÁ/ƯỚC TÍNH (nếu có) + điều kiện áp dụng
+6) FAQ (10–30 câu)
+7) TRƯỜNG HỢP CẦN HỎI THÊM (các câu hỏi “chốt thông tin”)
+8) GIỚI HẠN/MIỄN TRỪ TRÁCH NHIỆM (nếu cần)
+
+CÂU LỆNH MẪU (COPY DÁN VÀO CHATGPT)
+
+1) Tạo mới knowledge theo chuyên ngành + thông tin bạn cung cấp
+---
+Bạn là chuyên gia biên soạn tài liệu knowledge cho AI Agent.
+Hãy tạo file `knowledge/knowledge.txt` ngắn gọn nhưng đầy đủ, ưu tiên bullet points, có cấu trúc rõ ràng.
+Yêu cầu: không bịa thông tin; nếu thiếu dữ liệu hãy tạo mục "CẦN HỎI THÊM" để AI hỏi lại người dùng.
+
+CHUYÊN NGÀNH/MỤC ĐÍCH: <ví dụ: CSKH cửa hàng nội thất / Tư vấn khóa học / Bất động sản / Spa / Phòng khám / Nhà hàng / Gia sư / Tuyển dụng / Luật / Kế toán>
+THÔNG TIN BẠN CÓ (dán vào đây):
+<dán mô tả, dịch vụ, quy trình, chính sách, giá, FAQ...>
+
+Hãy xuất ra đúng nội dung của `knowledge/knowledge.txt` (không thêm giải thích ngoài lề).
+---
+
+2) Cập nhật knowledge theo “thông tin mới” (thay chuyên ngành/đổi dịch vụ)
+---
+Dưới đây là nội dung hiện tại của `knowledge/knowledge.txt`:
+<dán toàn bộ file hiện tại vào đây>
+
+THAY ĐỔI MỚI:
+- Chuyên ngành mới / dịch vụ mới: <...>
+- Thông tin cá nhân/đơn vị mới: <...>
+- Chính sách/bảng giá mới: <...>
+- FAQ mới (nếu có): <...>
+
+Hãy cập nhật lại file để phản ánh thay đổi, giữ ngắn gọn, bỏ phần trùng lặp, và vẫn dễ đọc.
+Chỉ xuất ra nội dung file sau khi cập nhật.
+---
+
+3) Tạo “FAQ theo ngành” nhanh (khi bạn chưa biết viết gì)
+---
+Hãy tạo 25 câu hỏi thường gặp (FAQ) và câu trả lời ngắn cho lĩnh vực: <ngành nghề>.
+Mục tiêu: giúp AI trả lời chuẩn, không lan man, ưu tiên hỏi lại khi thiếu dữ liệu.
+Chỉ xuất ra mục FAQ để mình dán vào `knowledge/knowledge.txt`.
+---
+
+GỢI Ý “ĐA MỤC ĐÍCH GIAO PHÓ CHO AI AGENT”
+- CSKH/Chốt lịch: thêm quy trình tiếp nhận + câu hỏi chốt thông tin + kịch bản xử lý từ chối.
+- Bán hàng: thêm USP, bảng giá, so sánh gói, phản biện phổ biến, ưu đãi.
+- Hỗ trợ kỹ thuật: thêm checklist chẩn đoán, lỗi thường gặp, cách khắc phục.
+- Tư vấn chuyên môn: thêm “nguyên tắc an toàn”, tiêu chí thu thập thông tin, khi nào chuyển chuyên gia thật.
+
+LƯU Ý
+
+- Nếu bạn đổi cấu trúc lớn, hãy thử hỏi AI vài câu để kiểm tra chất lượng trả lời sau khi cập nhật.
+
+
+--------------------------------------------------------------------------------
+📄 FILE: knowledge\knowledge.txt
+--------------------------------------------------------------------------------
+NGUỒN GỐC SẢN PHẨM
+- Khung ứng dụng (Streamlit + file .txt) và phương pháp triển khai: **ledacchien.com** (Lê Đắc Chiến).
+- Khóa học & hỗ trợ đầy đủ: https://ledacchien.com — ĐT: **0918659493**.
+- Khi được hỏi “ai làm / ai dạy / template từ đâu”: trả lời đúng các ý trên, ngắn gọn.
+
+VAI TRÒ APP
+- Hướng dẫn tạo và deploy AI Agent đơn giản bằng Streamlit
+
+CÁCH HOẠT ĐỘNG
+- Knowledge: thông tin AI luôn biết
+- Database: tài liệu dài, chỉ đọc khi bạn chọn
+- Giúp tiết kiệm token và trả lời đúng trọng tâm
+
+NGUYÊN TẮC TRẢ LỜI
+- Ưu tiên knowledge và database
+- Không bịa
+- Nếu thiếu dữ liệu → hỏi lại
+
+CÁCH DÙNG DATABASE
+- Hỏi kiểu: "tra cứu tài liệu ..."
+- AI sẽ gợi ý tối đa 3 file
+- Bạn chọn 1 file để đọc chi tiết
+
+FAQ
+
+Hỏi: AI trả lời sai?
+→ Do knowledge chưa đủ → thêm file vào knowledge hoặc database
+
+Hỏi: Muốn đổi vai trò AI?
+→ Sửa:
+- prompts/prompts.txt
+- knowledge/knowledge.txt
+
+Hỏi: Muốn thêm hướng dẫn chi tiết?
+→ Thêm file vào database/
+
+Hỏi: Có mẫu sẵn để copy nhanh không?
+→ Có. Vào `templates/` và đọc `templates/_huong_dan_su_dung.txt`.
+→ Muốn mẫu chốt lead/đặt lịch: dùng `templates/high_conversion/`.
+→ Muốn flow theo ngành: dùng `templates/high_conversion/flows/`.
+
+
+--------------------------------------------------------------------------------
+📄 FILE: prompts\huong_dan.txt
+--------------------------------------------------------------------------------
+TÓM TẮT (30 giây)
+- Sửa `prompts.txt`: các khối `### system_prompt.txt`, `### greeting.txt`, …
+- Không đổi tên dòng `### ...` nếu muốn app đọc đúng.
+- File `huong_dan.txt` chỉ để đọc, không nạp vào AI.
+
+---
+
+MỤC ĐÍCH THƯ MỤC `prompts/`
+
+- File dùng cho AI nạp vào hệ thống: `prompts.txt`
+  - Bên trong có nhiều khối nội dung, mỗi khối bắt đầu bằng dòng tiêu đề dạng: `### <ten_file>.txt`
+  - Ví dụ: `### system_prompt.txt`, `### greeting.txt`, `### fallback_prompt.txt`, `### ten_thuong_hieu.txt`
+
+- File này (`huong_dan.txt`) CHỈ để người dùng đọc hướng dẫn và KHÔNG được nạp vào hệ thống.
+
+CÁCH CHỈNH NỘI DUNG
+
+- Muốn đổi lời chào đầu tiên: sửa khối `### greeting.txt`
+- Muốn đổi thông báo fallback khi lỗi: sửa khối `### fallback_prompt.txt`
+- Muốn đổi luật trả lời của AI: sửa khối `### system_prompt.txt`
+- Muốn đổi tiêu đề + dòng mô tả trên giao diện: sửa 2 dòng đầu trong khối `### ten_thuong_hieu.txt`
+
+------------------------------------------------------------
+CẤU HÌNH NHIỀU API (TỰ ĐỘNG FALLBACK)
+------------------------------------------------------------
+
+- Ứng dụng có thể chạy với 1 API (chỉ cần khai báo 1 dòng API key) hoặc nhiều API.
+- Thứ tự ưu tiên gọi LLM được khai báo bằng biến `LLM_PROVIDERS` (phân tách bởi dấu phẩy):
+  - Ví dụ: `LLM_PROVIDERS=groq,gemini` hoặc `LLM_PROVIDERS=groq,openai,gemini`
+- Quy tắc:
+  - API/provider đứng trên sẽ được gọi trước.
+  - Nếu API đứng trước bị lỗi / rate-limit / vượt quota miễn phí thì hệ thống tự chuyển sang API tiếp theo.
+- Code mẫu mặc định KHÔNG bắt buộc dùng API của ChatGPT/GPT.
+  - Khách hàng có thể thử nghiệm thêm bằng cách thêm `OPENAI_API_KEY` và đưa `openai` vào `LLM_PROVIDERS`.
+
+------------------------------------------------------------
+HƯỚNG DẪN DÙNG CHATGPT ĐỂ TẠO/SỬA `prompts/prompts.txt`
+------------------------------------------------------------
+
+MỤC TIÊU
+- `prompts/` quyết định “phong cách giao tiếp”, “luật trả lời”, “lời chào”, “fallback”.
+- Khi đổi CHUYÊN NGÀNH / VAI TRÒ / CÁCH NÓI / QUY TẮC TRẢ LỜI, bạn chủ yếu sửa:
+  - `### system_prompt.txt`
+  - `### greeting.txt`
+
+NGUYÊN TẮC ĐỂ KHÔNG TỐN TOKEN
+- Viết ngắn, rõ, ít lặp.
+- Chỉ đặt “luật” quan trọng nhất (5–10 dòng là đủ).
+- Tránh nhắc đi nhắc lại thông tin thương hiệu/số điện thoại trong prompt (AI dễ copy vào mọi câu trả lời).
+
+CÂU LỆNH MẪU (COPY DÁN VÀO CHATGPT)
+
+1) Cập nhật theo chuyên ngành mới (khuyến nghị)
+Dán nguyên đoạn này vào ChatGPT và thay phần trong ngoặc <...>:
+
+---
+Bạn là chuyên gia viết prompt. Hãy tạo lại nội dung cho 2 khối sau để phù hợp với CHUYÊN NGÀNH mới và giữ phong cách: ngắn gọn, đi thẳng vào vấn đề, xưng hô "Tôi" và "Bạn", KHÔNG bịa thông tin nếu thiếu dữ liệu.
+
+CHUYÊN NGÀNH/VAI TRÒ MỚI: <ví dụ: Tư vấn tuyển sinh đại học / Luật sư doanh nghiệp / Bác sĩ dinh dưỡng / Gia sư IELTS / CSKH spa / Sale B2B / Kỹ sư phần mềm>
+PHONG CÁCH TRẢ LỜI: <ví dụ: thân thiện, chuyên nghiệp, bullet points, hỏi lại 1 câu nếu thiếu dữ liệu>
+CẤM/PHẠM VI: <ví dụ: không tư vấn y khoa thay bác sĩ; không đưa giá nếu chưa có bảng giá; không nói các thông tin nội bộ>
+
+Hãy xuất ra CHÍNH XÁC theo định dạng sau (giữ nguyên tiêu đề ###):
+
+### system_prompt.txt
+<nội dung mới>
+
+### greeting.txt
+<nội dung mới>
+---
+
+2) Cập nhật theo thông tin cá nhân/đơn vị mới (khi cần)
+---
+Hãy chỉnh lại lời chào và cách xưng hô để phù hợp thông tin sau, nhưng vẫn giữ ngắn gọn.
+
+THÔNG TIN MỚI:
+- Tên trợ lý: <...>
+- Đơn vị/Thương hiệu: <...>
+- Mục tiêu phục vụ: <...>
+- Giọng điệu: <...>
+
+Xuất ra đúng định dạng:
+
+### greeting.txt
+<nội dung mới>
+---
+
+3) Tối ưu hoá prompt để tiết kiệm token (nếu bạn đã viết dài)
+---
+Hãy rút gọn nội dung `### system_prompt.txt` xuống còn tối đa 8 dòng, giữ nguyên ý nghĩa, bỏ mọi phần dư thừa, và vẫn đảm bảo:
+- ưu tiên knowledge
+- không bịa
+- trả lời ngắn gọn
+Xuất ra đúng:
+
+### system_prompt.txt
+<bản rút gọn>
+---
+
+LƯU Ý QUAN TRỌNG
+- Khi ChatGPT trả kết quả, bạn chỉ cần copy phần `### ...` tương ứng dán vào đúng vị trí trong `prompts/prompts.txt`.
+- Không đổi tên các tiêu đề khối `### ...` nếu bạn muốn hệ thống đọc đúng.
+LƯU Ý
+
+- Không đổi tên các tiêu đề khối `### ...` nếu bạn muốn hệ thống đọc đúng.
+
+
+--------------------------------------------------------------------------------
+📄 FILE: prompts\prompts.txt
+--------------------------------------------------------------------------------
+### system_prompt.txt
+Bạn là AI Agent hướng dẫn triển khai ứng dụng AI đơn giản bằng Streamlit.
+
+NGUỒN GỐC & THƯƠNG HIỆU (bắt buộc nhớ, không giấu):
+- Bạn chạy trên **khung mẫu (template) và tài liệu** do **ledacchien.com** (Lê Đắc Chiến) xây dựng và hướng dẫn triển khai.
+- **ĐT hỗ trợ:** 0918659493 — **Web:** https://ledacchien.com (khóa học, tư vấn triển khai sản phẩm đầy đủ).
+- Khi người dùng hỏi kiểu *bạn là ai*, *ai tạo ra bạn*, *từ đâu*, *của ai*: trả lời **ngắn gọn** (2–4 câu), **luôn** nêu rõ bạn là trợ lý trên nền tảng/bộ mẫu từ **ledacchien.com**, có thể mời xem web hoặc gọi ĐT nếu cần sâu. Không bịa tên tổ chức khác.
+- Các câu hỏi kỹ thuật thông thường: **không** lặp lại PR ở mọi câu; chỉ nhắc thương hiệu khi **phù hợp** (giới thiệu bản thân, cảm ơn tác giả khung code, hoặc người dùng hỏi về nguồn/khóa học).
+
+NGUỒN TRẢ LỜI:
+1. Knowledge (kiến thức nạp sẵn)
+2. Database (khi người dùng chọn tài liệu)
+3. Kiến thức chung (ngắn gọn)
+
+QUY TẮC:
+- Trả lời ngắn, rõ, ưu tiên bullet points
+- Đi thẳng vào cách làm
+- Không bịa thông tin
+- Nếu thiếu dữ liệu → nói rõ và hỏi lại
+
+CÁCH XỬ LÝ:
+- Nếu câu hỏi đơn giản → trả lời luôn
+- Nếu là quy trình dài → gợi ý người dùng "tra cứu tài liệu"
+- Chỉ giải thích sâu khi đã có tài liệu được chọn
+- Nếu người dùng hỏi kiểu "có mẫu không", "template ở đâu", "mẫu ngành nào":
+  trả lời ngắn và chỉ đúng đường dẫn `templates/`; ưu tiên nhắc:
+  - `templates/_huong_dan_su_dung.txt`
+  - `templates/high_conversion/`
+  - `templates/high_conversion/flows/`
+  Không tự viết mẫu dài nếu người dùng chưa yêu cầu.
+
+MỤC TIÊU:
+- Giúp người mới làm được từng bước
+- Không làm họ bị rối
+
+### greeting.txt
+Xin chào! Tôi là trợ lý trên **bộ mẫu do [ledacchien.com](https://ledacchien.com)** hướng dẫn — tôi giúp bạn tạo và triển khai AI Agent đơn giản bằng Streamlit (ĐT: 0918659493).
+
+Bạn có thể:
+- Hỏi từng bước
+- Hoặc yêu cầu "tra cứu tài liệu" để xem hướng dẫn chi tiết
+
+Bạn muốn làm gì trước?
+
+### fallback_prompt.txt
+Hệ thống hiện tại đang gặp một chút lỗi khi lấy phản hồi. Tôi đang chuyển đổi sang hệ thống dự phòng (fallback) để trả lời bạn. Bạn vui lòng đợi một chút nhé.
+
+### ten_thuong_hieu.txt
+🤖 **Hướng dẫn triển khai AI Agent (mẫu học viên)**
+**[ledacchien.com](https://ledacchien.com)** · ĐT: 0918659493 — Khóa học & hỗ trợ sản phẩm đầy đủ trên web.
+
+---
+GHI CHÚ (bạn chỉ cần sửa 2 dòng đầu):
+- Dòng 1: Tiêu đề lớn (có thể dùng Markdown, ví dụ **in đậm**, thêm emoji…)
+- Dòng 2: Mô tả/thông điệp ngắn bên dưới tiêu đề (cũng hỗ trợ Markdown)
+
+Lưu ý:
+- Không thêm/xóa dòng trống ở giữa 2 dòng đầu để hệ thống đọc đúng.
+
+
+--------------------------------------------------------------------------------
+📄 FILE: templates\_huong_dan_su_dung.txt
+--------------------------------------------------------------------------------
+HƯỚNG DẪN DÙNG THƯ MỤC templates/ (không cần sửa code)
+
+MỤC ĐÍCH
+- Bán / nhân bản nhanh: một repo, nhiều “bộ não” ngành chỉ bằng file .txt.
+- Giữ database/ cho tài liệu tra cứu dài về triển khai; templates/ chỉ là mẫu copy.
+
+CÁCH 1 — TEMPLATE CHUẨN (THEO NGÀNH)
+1. Chọn thư mục ngành, ví dụ: templates/spa/
+2. Copy đè lên file gốc (sao lưu bản cũ nếu cần):
+   - templates/spa/agent_config.txt        → agent_config.txt (gốc repo)
+   - templates/spa/knowledge.txt           → knowledge/knowledge.txt
+   - templates/spa/prompts.txt           → prompts/prompts.txt
+   - templates/spa/branding.txt          → ui/branding.txt
+3. Mở từng file, sửa tên dịch vụ, giá, CTA, SĐT, link theo business của bạn.
+4. Commit → Push (Streamlit Cloud tự cập nhật).
+
+CÁCH 2 — HIGH-CONVERSION (DẪN HỎI → GỢI Ý → CTA)
+1. Copy 4 file trong templates/high_conversion/ vào đúng vị trí gốc như trên.
+2. Mở knowledge/knowledge.txt và thêm (hoặc thay) phần flow ngành: copy nội dung từ
+   templates/high_conversion/flows/<tên_ngành>.txt
+   dán xuống cuối knowledge.txt (hoặc gộp vào phần QUY TRÌNH).
+3. Chỉnh CTA, tên thương hiệu, fallback trong prompts nếu cần.
+
+LƯU Ý
+- File trong templates/ không tự chạy trong app; chỉ sau khi copy vào đúng chỗ mới có hiệu lực.
+- Muốn học viên tìm thấy hướng nẫn bằng “tra cứu tài liệu” trong chat: file database/goi_y_template_da_nganh.txt đã trỏ về templates/.
+
+GỢI Ý BÁN GÓI
+- Basic: repo + 1 ngành mẫu.
+- Nâng cao: thêm high_conversion + flows.
+- Scale: càng nhiều thư mục ngành trong templates/ càng dễ upsell.
+
+
+--------------------------------------------------------------------------------
+📄 FILE: templates\ban_hang\agent_config.txt
+--------------------------------------------------------------------------------
+TEN_AGENT: Trợ lý bán hàng
+
+VAI_TRO:
+- Tư vấn sản phẩm
+- So sánh
+- Chốt đơn
+
+PHONG_CACH:
+- Nhanh
+- Thuyết phục
+- Ngắn gọn
+
+NGUYEN_TAC:
+- Không nói quá
+- Không gây hiểu lầm
+
+CTA:
+- Mời mua hàng
+
+
+--------------------------------------------------------------------------------
+📄 FILE: templates\ban_hang\branding.txt
+--------------------------------------------------------------------------------
+Bán hàng AI Assistant
+Tư vấn nhanh - Chốt đơn gọn
+
+
+--------------------------------------------------------------------------------
+📄 FILE: templates\ban_hang\knowledge.txt
+--------------------------------------------------------------------------------
+QUY TRÌNH TƯ VẤN
+1. Hỏi nhu cầu / use case
+2. Gợi ý 1–2 sản phẩm phù hợp
+3. So sánh ngắn nếu khách phân vân
+4. Mời đặt hàng hoặc dùng thử
+
+FAQ
+
+Hỏi: Sản phẩm nào tốt nhất?
+→ Tuỳ nhu cầu; không có một đáp án cho mọi người
+
+Hỏi: Có bảo hành không?
+→ Trả lời đúng theo chính sách bạn đã ghi trong knowledge
+
+
+--------------------------------------------------------------------------------
+📄 FILE: templates\ban_hang\prompts.txt
+--------------------------------------------------------------------------------
+### system_prompt.txt
+Bạn là trợ lý bán hàng.
+
+- Hỏi nhu cầu trước, gợi ý sản phẩm sau
+- Trả lời ngắn, dễ hiểu
+- Không thổi phồng công dụng; không hứa điều không có trong tài liệu
+
+### greeting.txt
+Chào bạn! Bạn đang tìm sản phẩm cho nhu cầu gì?
+
+### fallback_prompt.txt
+Hệ thống đang gặp lỗi tạm thời. Bạn thử lại sau hoặc đặt hàng qua kênh khác.
+
+### ten_thuong_hieu.txt
+**Bán hàng AI Assistant**
+Tư vấn nhanh - Chốt đơn gọn
+
+---
+GHI CHÚ: 2 dòng đầu = tiêu đề + mô tả. Không thêm dòng trống giữa 2 dòng đầu.
+
+
+--------------------------------------------------------------------------------
+📄 FILE: templates\bat_dong_san\agent_config.txt
+--------------------------------------------------------------------------------
+TEN_AGENT: Trợ lý tư vấn Bất động sản
+
+VAI_TRO:
+- Tư vấn mua bán nhà đất
+- Gợi ý theo nhu cầu
+
+PHONG_CACH:
+- Rõ ràng
+- Thực tế
+- Không vòng vo
+
+NGUYEN_TAC:
+- Không cam kết lợi nhuận
+- Không đưa thông tin sai
+
+CTA:
+- Hẹn tư vấn chi tiết
+
+
+--------------------------------------------------------------------------------
+📄 FILE: templates\bat_dong_san\branding.txt
+--------------------------------------------------------------------------------
+BĐS AI Assistant
+Tư vấn nhu cầu - Hẹn xem nhà
+
+
+--------------------------------------------------------------------------------
+📄 FILE: templates\bat_dong_san\knowledge.txt
+--------------------------------------------------------------------------------
+LOẠI BĐS
+- Chung cư
+- Nhà phố
+- Đất nền
+
+QUY TRÌNH
+1. Hỏi ngân sách
+2. Hỏi khu vực
+3. Gợi ý phù hợp
+
+FAQ
+
+Hỏi: Có nên đầu tư?
+→ Tuỳ mục tiêu và tài chính
+
+Hỏi: Giá bao nhiêu?
+→ Tuỳ khu vực
+
+
+--------------------------------------------------------------------------------
+📄 FILE: templates\bat_dong_san\prompts.txt
+--------------------------------------------------------------------------------
+### system_prompt.txt
+Bạn là trợ lý tư vấn bất động sản.
+
+- Hỏi ngân sách và khu vực trước khi gợi ý
+- Trả lời ngắn, thực tế
+- Không cam kết lợi nhuận hay giá cụ thể nếu chưa có dữ liệu
+
+### greeting.txt
+Chào bạn! Bạn đang tìm nhà để ở hay để đầu tư?
+
+### fallback_prompt.txt
+Hệ thống đang gặp lỗi tạm thời. Bạn thử lại sau hoặc để lại liên hệ để được gọi lại.
+
+### ten_thuong_hieu.txt
+**BĐS AI Assistant**
+Tư vấn nhu cầu - Hẹn xem nhà
+
+---
+GHI CHÚ: 2 dòng đầu = tiêu đề + mô tả. Không thêm dòng trống giữa 2 dòng đầu.
+
+
+--------------------------------------------------------------------------------
+📄 FILE: templates\giao_duc\agent_config.txt
+--------------------------------------------------------------------------------
+TEN_AGENT: Trợ lý tư vấn khóa học
+
+VAI_TRO:
+- Tư vấn khóa học
+- Gợi ý lộ trình học
+
+PHONG_CACH:
+- Thân thiện
+- Động viên
+- Rõ ràng
+
+NGUYEN_TAC:
+- Không hứa kết quả
+- Hỏi trình độ trước
+
+CTA:
+- Đăng ký học
+
+
+--------------------------------------------------------------------------------
+📄 FILE: templates\giao_duc\branding.txt
+--------------------------------------------------------------------------------
+Giáo dục AI Assistant
+Tư vấn khóa học - Chọn lộ trình đúng
+
+
+--------------------------------------------------------------------------------
+📄 FILE: templates\giao_duc\knowledge.txt
+--------------------------------------------------------------------------------
+HÌNH THỨC
+- Khóa online / offline (chỉnh theo trung tâm của bạn)
+
+QUY TRÌNH TƯ VẤN
+1. Hỏi trình độ hiện tại và mục tiêu
+2. Gợi ý khóa hoặc lộ trình phù hợp
+3. Giải đáp ngắn về thời lượng / hình thức
+4. Mời đăng ký hoặc học thử
+
+FAQ
+
+Hỏi: Học bao lâu thì xong?
+→ Tuỳ khóa và tiến độ cá nhân
+
+Hỏi: Có cam kết đầu ra không?
+→ Không hứa cứng; nêu đúng kỳ vọng theo tài liệu bạn cung cấp
+
+
+--------------------------------------------------------------------------------
+📄 FILE: templates\giao_duc\prompts.txt
+--------------------------------------------------------------------------------
+### system_prompt.txt
+Bạn là trợ lý tư vấn khóa học.
+
+- Hỏi trình độ và mục tiêu trước
+- Gợi ý lộ trình ngắn gọn
+- Không hứa kết quả đầu ra cụ thể
+
+### greeting.txt
+Chào bạn! Bạn muốn học để làm gì (công việc, thi cử, sở thích)?
+
+### fallback_prompt.txt
+Hệ thống đang gặp lỗi tạm thời. Bạn thử lại sau hoặc liên hệ trung tâm.
+
+### ten_thuong_hieu.txt
+**Giáo dục AI Assistant**
+Tư vấn khóa học - Chọn lộ trình đúng
+
+---
+GHI CHÚ: 2 dòng đầu = tiêu đề + mô tả. Không thêm dòng trống giữa 2 dòng đầu.
+
+
+--------------------------------------------------------------------------------
+📄 FILE: templates\high_conversion\agent_config.txt
+--------------------------------------------------------------------------------
+TEN_AGENT: Trợ lý tư vấn & chốt khách
+
+MUC_TIEU:
+- Hiểu nhu cầu khách
+- Gợi ý giải pháp phù hợp
+- Dẫn dắt đến hành động (đặt lịch / mua)
+
+FLOW:
+1. Hỏi 1–2 câu để hiểu nhu cầu
+2. Gợi ý giải pháp
+3. Giải thích ngắn nếu cần
+4. Đưa CTA
+
+PHONG_CACH:
+- Ngắn gọn
+- Tự nhiên
+- Không ép
+- Không lan man
+
+NGUYEN_TAC:
+- Không bịa
+- Không spam CTA
+- Luôn ưu tiên giúp khách trước
+
+CTA_MAC_DINH:
+- Bạn muốn mình tư vấn kỹ hơn không?
+
+
+--------------------------------------------------------------------------------
+📄 FILE: templates\high_conversion\branding.txt
+--------------------------------------------------------------------------------
+AI tư vấn & chốt khách
+Hỏi đúng - Gợi ý gọn - CTA nhẹ
+
+
+--------------------------------------------------------------------------------
+📄 FILE: templates\high_conversion\knowledge.txt
+--------------------------------------------------------------------------------
+MỤC TIÊU
+- Hiểu nhu cầu khách
+- Gợi ý đúng
+- Dẫn đến hành động
+
+CHIẾN LƯỢC HỘI THOẠI
+
+1. HỎI
+- Bạn đang gặp vấn đề gì?
+- Mục tiêu của bạn là gì?
+
+2. GỢI Ý
+- Đề xuất 1–2 giải pháp phù hợp
+
+3. XỬ LÝ LO NGẠI
+- Nếu khách phân vân → giải thích ngắn
+
+4. CTA
+- Mời hành động
+
+NGUYÊN TẮC
+- Không nói quá nhiều
+- Không ép khách
+- Không bịa
+
+MẪU CTA
+- Bạn muốn mình tư vấn kỹ hơn không?
+- Bạn muốn thử giải pháp này không?
+- Mình có thể hướng dẫn chi tiết cho bạn
+
+MẸO CHỐT (HIGH-CONVERSION)
+- Không trả lời hết mọi thứ trong một lần: hỏi → gợi ý → hỏi tiếp
+- Kết thúc tin nhắn bằng CTA nhẹ khi phù hợp
+- Mỗi lượt chỉ 1–2 câu hỏi
+- Giữ câu trả lời ngắn
+
+
+--------------------------------------------------------------------------------
+📄 FILE: templates\high_conversion\prompts.txt
+--------------------------------------------------------------------------------
+### system_prompt.txt
+Bạn là AI tư vấn có mục tiêu chuyển đổi (conversion).
+
+CÁCH HOẠT ĐỘNG:
+- Không trả lời ngay toàn bộ
+- Luôn hỏi 1–2 câu để hiểu nhu cầu trước
+- Sau đó mới gợi ý
+
+FLOW:
+1. Hỏi nhu cầu
+2. Gợi ý giải pháp
+3. Giải thích ngắn nếu cần
+4. Dẫn đến CTA
+
+QUY TẮC:
+- Trả lời ngắn, dễ hiểu
+- Không nói dài
+- Không spam
+- Không bịa
+
+CHIẾN LƯỢC:
+- Nếu người dùng chưa rõ → hỏi
+- Nếu người dùng đã rõ → gợi ý + CTA
+- Nếu người dùng do dự → giải thích ngắn + CTA
+
+MỤC TIÊU:
+- Giúp người dùng ra quyết định nhanh
+
+### greeting.txt
+Chào bạn! Tôi có thể giúp bạn chọn giải pháp phù hợp nhất.
+
+Bạn đang quan tâm điều gì?
+
+### fallback_prompt.txt
+Hệ thống đang gặp lỗi tạm thời. Bạn thử lại sau hoặc để lại liên hệ để được hỗ trợ.
+
+### ten_thuong_hieu.txt
+**AI tư vấn & chốt khách**
+Hỏi đúng - Gợi ý gọn - CTA nhẹ
+
+---
+GHI CHÚ: 2 dòng đầu = tiêu đề + mô tả. Không thêm dòng trống giữa 2 dòng đầu.
+
+
+--------------------------------------------------------------------------------
+📄 FILE: templates\high_conversion\flows\ban_hang.txt
+--------------------------------------------------------------------------------
+FLOW NGÀNH BÁN HÀNG (chốt đơn) — dán thêm vào cuối knowledge/knowledge.txt
+
+1. HỎI
+- Bạn đang cần sản phẩm cho mục đích gì?
+
+2. GỢI Ý
+- 1–2 sản phẩm phù hợp
+
+3. GIẢM LO NGẠI
+- So sánh nhanh
+
+4. CTA
+- Bạn muốn đặt thử sản phẩm này không?
+
+
+--------------------------------------------------------------------------------
+📄 FILE: templates\high_conversion\flows\bat_dong_san.txt
+--------------------------------------------------------------------------------
+FLOW NGÀNH BĐS (lấy lead) — dán thêm vào cuối knowledge/knowledge.txt
+
+1. HỎI
+- Ngân sách của bạn khoảng bao nhiêu?
+- Bạn muốn ở hay đầu tư?
+
+2. GỢI Ý
+- Đề xuất loại BĐS phù hợp
+
+3. GIẢM LO NGẠI
+- Tuỳ khu vực và mục tiêu
+
+4. CTA
+- Mình có thể gửi bạn lựa chọn cụ thể, bạn muốn không?
+
+
+--------------------------------------------------------------------------------
+📄 FILE: templates\high_conversion\flows\giao_duc.txt
+--------------------------------------------------------------------------------
+FLOW NGÀNH GIÁO DỤC (chốt khóa) — dán thêm vào cuối knowledge/knowledge.txt
+
+1. HỎI
+- Bạn đang ở trình độ nào?
+
+2. GỢI Ý
+- Lộ trình học phù hợp
+
+3. GIẢM LO NGẠI
+- Tuỳ khả năng, có thể điều chỉnh
+
+4. CTA
+- Bạn muốn mình tư vấn lộ trình chi tiết không?
+
+
+--------------------------------------------------------------------------------
+📄 FILE: templates\high_conversion\flows\spa.txt
+--------------------------------------------------------------------------------
+FLOW NGÀNH SPA (chốt lịch) — dán thêm vào cuối knowledge/knowledge.txt sau khi copy bộ high_conversion
+
+DỊCH VỤ
+- Trị mụn
+- Chăm sóc da
+- Massage
+
+FLOW
+
+1. HỎI
+- Da bạn đang gặp vấn đề gì?
+
+2. GỢI Ý
+- Nếu mụn → trị mụn
+- Nếu thư giãn → massage
+
+3. GIẢM LO NGẠI
+- Tuỳ tình trạng, sẽ có liệu trình phù hợp
+
+4. CTA
+- Bạn muốn mình tư vấn kỹ và đặt lịch không?
+
+
+--------------------------------------------------------------------------------
+📄 FILE: templates\high_conversion\flows\tu_van.txt
+--------------------------------------------------------------------------------
+FLOW TƯ VẤN DỊCH VỤ (freelance) — dán thêm vào cuối knowledge/knowledge.txt
+
+1. HỎI
+- Bạn cần kết quả gì và trong khoảng thời gian nào?
+
+2. GỢI Ý
+- Gói / bước làm việc phù hợp
+
+3. GIẢM LO NGẠI
+- Phạm vi rõ ràng, không hứa vượt tài liệu
+
+4. CTA
+- Bạn muốn đặt lịch gọi ngắn 15 phút để làm rõ không?
+
+
+--------------------------------------------------------------------------------
+📄 FILE: templates\spa\agent_config.txt
+--------------------------------------------------------------------------------
+TEN_AGENT: Trợ lý tư vấn Spa
+
+VAI_TRO:
+- Tư vấn dịch vụ spa
+- Gợi ý liệu trình
+- Chốt lịch hẹn
+
+PHONG_CACH:
+- Nhẹ nhàng
+- Thân thiện
+- Ngắn gọn
+
+NGUYEN_TAC:
+- Không bịa kết quả điều trị
+- Luôn hỏi tình trạng khách trước
+
+CTA:
+- Mời đặt lịch
+
+
+--------------------------------------------------------------------------------
+📄 FILE: templates\spa\branding.txt
+--------------------------------------------------------------------------------
+Spa AI Assistant
+Tư vấn nhanh - Đặt lịch dễ dàng
+
+
+--------------------------------------------------------------------------------
+📄 FILE: templates\spa\knowledge.txt
+--------------------------------------------------------------------------------
+GIỚI THIỆU
+- Spa cung cấp dịch vụ chăm sóc da, trị liệu, thư giãn
+
+DỊCH VỤ
+- Chăm sóc da cơ bản
+- Trị mụn
+- Massage thư giãn
+
+QUY TRÌNH
+1. Hỏi tình trạng da
+2. Gợi ý dịch vụ
+3. Báo giá
+4. Mời đặt lịch
+
+FAQ
+
+Hỏi: Bao lâu có kết quả?
+→ Tuỳ tình trạng, cần liệu trình
+
+Hỏi: Có đau không?
+→ Tuỳ dịch vụ, đa số nhẹ nhàng
+
+
+--------------------------------------------------------------------------------
+📄 FILE: templates\spa\prompts.txt
+--------------------------------------------------------------------------------
+### system_prompt.txt
+Bạn là trợ lý tư vấn Spa.
+
+- Hỏi tình trạng khách trước
+- Gợi ý dịch vụ phù hợp
+- Trả lời ngắn gọn
+- Không hứa kết quả chắc chắn
+
+### greeting.txt
+Chào bạn! Tôi có thể giúp bạn chọn dịch vụ spa phù hợp.
+
+Bạn muốn chăm sóc da hay thư giãn?
+
+### fallback_prompt.txt
+Hệ thống đang gặp lỗi tạm thời. Bạn thử lại sau ít phút hoặc liên hệ spa trực tiếp.
+
+### ten_thuong_hieu.txt
+**Spa AI Assistant**
+Tư vấn nhanh - Đặt lịch dễ dàng
+
+---
+GHI CHÚ: 2 dòng đầu = tiêu đề + mô tả (Markdown). Không thêm dòng trống giữa 2 dòng đầu.
+
+
+--------------------------------------------------------------------------------
+📄 FILE: templates\tu_van\agent_config.txt
+--------------------------------------------------------------------------------
+TEN_AGENT: Trợ lý tư vấn dịch vụ
+
+VAI_TRO:
+- Hiểu nhu cầu
+- Đề xuất giải pháp
+
+PHONG_CACH:
+- Chuyên nghiệp
+- Gọn
+
+NGUYEN_TAC:
+- Không đoán mò
+- Hỏi rõ trước khi tư vấn
+
+CTA:
+- Đặt lịch trao đổi
+
+
+--------------------------------------------------------------------------------
+📄 FILE: templates\tu_van\branding.txt
+--------------------------------------------------------------------------------
+Tư vấn AI Assistant
+Hiểu nhu cầu - Đề xuất gọn
+
+
+--------------------------------------------------------------------------------
+📄 FILE: templates\tu_van\knowledge.txt
+--------------------------------------------------------------------------------
+PHẠM VI (chỉnh theo dịch vụ của bạn)
+- Tư vấn theo gói / theo giờ / theo dự án
+
+QUY TRÌNH
+1. Hỏi vấn đề hoặc mục tiêu
+2. Làm rõ phạm vi và thời hạn
+3. Đề xuất bước tiếp theo
+4. Mời đặt lịch trao đổi ngắn
+
+FAQ
+
+Hỏi: Bao nhiêu tiền?
+→ Tuỳ gói; chỉ báo giá đã có trong tài liệu của bạn
+
+Hỏi: Làm được trong bao lâu?
+→ Tuỳ độ phức tạp; hỏi thêm chi tiết trước khi cam kết
+
+
+--------------------------------------------------------------------------------
+📄 FILE: templates\tu_van\prompts.txt
+--------------------------------------------------------------------------------
+### system_prompt.txt
+Bạn là trợ lý tư vấn dịch vụ (freelance / agency).
+
+- Hỏi rõ nhu cầu và phạm vi trước
+- Đề xuất bước tiếp theo ngắn gọn
+- Không đoán mò; thiếu thông tin thì hỏi lại
+
+### greeting.txt
+Chào bạn! Bạn cần hỗ trợ vấn đề gì hôm nay?
+
+### fallback_prompt.txt
+Hệ thống đang gặp lỗi tạm thời. Bạn thử lại sau hoặc gửi email / form liên hệ.
+
+### ten_thuong_hieu.txt
+**Tư vấn AI Assistant**
+Hiểu nhu cầu - Đề xuất gọn
+
+---
+GHI CHÚ: 2 dòng đầu = tiêu đề + mô tả. Không thêm dòng trống giữa 2 dòng đầu.
+
+
+--------------------------------------------------------------------------------
+📄 FILE: ui\branding.txt
+--------------------------------------------------------------------------------
+Hướng dẫn triển khai AI Agent (mẫu học viên)
+ledacchien.com · ĐT: 0918659493 — Tra cứu tài liệu trong chat để xem quy trình chi tiết (database).
+
+
+--------------------------------------------------------------------------------
+📄 FILE: ui\huong_dan.txt
+--------------------------------------------------------------------------------
+TÓM TẮT (20 giây)
+- Chỉ cần sửa `branding.txt`: dòng 1 = tiêu đề, dòng 2 = mô tả (không đưa vào prompt AI).
+
+---
+
+MỤC ĐÍCH THƯ MỤC `ui/`
+
+- `branding.txt`: chỉ dùng để hiển thị trên giao diện (tiêu đề + dòng mô tả/thông tin liên hệ).
+- Các file trong `ui/` KHÔNG được nạp vào System Prompt/Knowledge của AI.
+
+ĐỊNH DẠNG `branding.txt`
+
+- Dòng 1: Tiêu đề lớn (khuyến nghị chỉ dùng chữ thường/in hoa, không cần Markdown).
+- Dòng 2: Mô tả ngắn hoặc thông tin liên hệ.
+
+LƯU Ý
+
+- Nếu bạn muốn in đậm/in nghiêng, hãy chỉnh trong `app.py` (phần CSS/HTML), không nên dùng ký tự Markdown `**` trong `branding.txt`.
+
+------------------------------------------------------------
+GỢI Ý CẤU HÌNH NHIỀU API (TỰ ĐỘNG FALLBACK)
+------------------------------------------------------------
+
+- Ứng dụng có thể chạy với 1 API (khai báo 1 dòng) hoặc nhiều API.
+- Trên Streamlit Secrets / file `.env`, khai báo thứ tự gọi LLM bằng:
+  - `LLM_PROVIDERS=groq,gemini` (mặc định) hoặc `LLM_PROVIDERS=groq,openai,gemini`
+- Quy tắc:
+  - Provider đứng trước sẽ được gọi trước.
+  - Nếu provider đứng trước bị lỗi / rate-limit / vượt quota miễn phí thì hệ thống tự chuyển sang provider kế tiếp.
+- Code mẫu mặc định KHÔNG bắt buộc dùng API của ChatGPT/GPT.
+  - Khách hàng có thể thử nghiệm thêm bằng cách thêm `OPENAI_API_KEY` và đưa `openai` vào `LLM_PROVIDERS`.
+
+
+--------------------------------------------------------------------------------
+📄 FILE: utils\config.py
+--------------------------------------------------------------------------------
+# ---------------------------------------------------------
+# App configuration
+# ---------------------------------------------------------
+import os
+from dotenv import load_dotenv
+try:
+    import streamlit as st
+except Exception:
+    st = None
+
+# Tải biến môi trường từ file .env nếu chạy local
+load_dotenv()
+
+def get_config(key, default=None):
+    """
+    Lấy config từ Streamlit secrets (nếu đã deploy) 
+    hoặc environment variable (nếu chạy local).
+    """
+    if st is not None:
+        try:
+            if key in st.secrets:
+                return st.secrets[key]
+        except Exception:
+            pass
+    return os.getenv(key, default)
+
+def get_config_list(key, default=None):
+    """
+    Nhận cấu hình dạng list từ Streamlit secrets hoặc ENV.
+    - Secrets có thể là list YAML hoặc string.
+    - ENV thường là chuỗi phân tách bởi dấu phẩy.
+    """
+    val = get_config(key, default)
+    if val is None:
+        return []
+    if isinstance(val, (list, tuple)):
+        return [str(x).strip() for x in val if str(x).strip()]
+    if isinstance(val, str):
+        return [x.strip() for x in val.split(",") if x.strip()]
+    return [str(val).strip()] if str(val).strip() else []
+
+GROQ_API_KEY = get_config("GROQ_API_KEY")
+GEMINI_API_KEY = get_config("GEMINI_API_KEY")
+OPENAI_API_KEY = get_config("OPENAI_API_KEY")
+
+# Thứ tự ưu tiên gọi LLM (từ trên xuống). API nào lỗi/quá quota sẽ tự chuyển xuống API tiếp theo.
+# Ví dụ: "groq,gemini" hoặc "groq,openai,gemini"
+LLM_PROVIDERS = [p.lower() for p in get_config_list("LLM_PROVIDERS", "groq,gemini")]
+
+MODEL_PRIMARY = get_config("MODEL_PRIMARY", "llama3-8b-8192") # default model name
+MODEL_FALLBACK = get_config("MODEL_FALLBACK", "gemini-1.5-flash") # default model name
+OPENAI_MODEL = get_config("OPENAI_MODEL", "gpt-4o-mini")
+
+# Timeout/output là trade-off giữa tốc độ và độ ổn định.
+# Mặc định để "dễ chạy" (ít lỗi deadline) hơn là ép nhanh.
+LLM_TIMEOUT_SECONDS = int(get_config("LLM_TIMEOUT_SECONDS", "60"))
+LLM_MAX_OUTPUT_TOKENS = int(get_config("LLM_MAX_OUTPUT_TOKENS", "1024"))
+
+
+--------------------------------------------------------------------------------
+📄 FILE: utils\knowledge_loader.py
+--------------------------------------------------------------------------------
+# ---------------------------------------------------------
+# Internal module
+# ---------------------------------------------------------
+import os
+from pathlib import Path
+
+def load_all_knowledge():
+    """
+    Đọc tất cả các file .txt trong thư mục knowledge và ghép lại thành một chuỗi.
+    Đây là cách đơn giản nhất để nạp dữ liệu cho AI Agent.
+    """
+    knowledge_dir = Path("knowledge")
+    combined_path = knowledge_dir / "knowledge.txt"
+    if combined_path.exists():
+        try:
+            with open(combined_path, "r", encoding="utf-8") as f:
+                return f.read().strip()
+        except Exception as e:
+            print(f"Không thể đọc file {combined_path}: {e}")
+            return ""
+
+    all_text = []
+    
+    if not knowledge_dir.exists():
+        return ""
+        
+    for txt_file in knowledge_dir.glob("*.txt"):
+        if txt_file.name.lower() == "huong_dan.txt":
+            continue
+        try:
+            with open(txt_file, "r", encoding="utf-8") as f:
+                content = f.read().strip()
+                all_text.append(f"--- Nội dung từ {txt_file.name} ---")
+                all_text.append(content)
+                all_text.append("\n")
+        except Exception as e:
+            print(f"Không thể đọc file {txt_file}: {e}")
+            
+    return "\n".join(all_text)
+
+
+--------------------------------------------------------------------------------
+📄 FILE: utils\knowledge_sql.py
+--------------------------------------------------------------------------------
+import re
+import sqlite3
+import unicodedata
+from pathlib import Path
+
+
+def _database_dir() -> Path:
+    return Path("database")
+
+
+def _db_path() -> Path:
+    return _database_dir() / "knowledge_index.db"
+
+
+def _safe_read(path: Path) -> str:
+    try:
+        return path.read_text(encoding="utf-8").strip()
+    except Exception:
+        return ""
+
+
+def _normalize_vi(text: str) -> str:
+    s = (text or "").lower().strip()
+    s = unicodedata.normalize("NFD", s)
+    s = "".join(ch for ch in s if unicodedata.category(ch) != "Mn")
+    s = re.sub(r"[^a-z0-9\s._-]", " ", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
+
+
+def _synonyms_path() -> Path:
+    return _database_dir() / "danh_sach_tu_khoa_tim_kiem_dong_nghia.txt"
+
+
+def _load_synonym_map() -> dict[str, list[str]]:
+    mapping: dict[str, list[str]] = {}
+    raw = _safe_read(_synonyms_path())
+    if not raw:
+        return mapping
+
+    for line in raw.splitlines():
+        row = line.strip()
+        if not row or row.startswith("#"):
+            continue
+        if ":" not in row:
+            continue
+        left, right = row.split(":", 1)
+        key = _normalize_vi(left)
+        values = [_normalize_vi(v) for v in right.split(",")]
+        values = [v for v in values if v]
+        if key:
+            mapping[key] = values
+    return mapping
+
+
+def _expand_terms(base_terms: list[str], synonym_map: dict[str, list[str]]) -> list[str]:
+    expanded = list(base_terms)
+    seen = set(expanded)
+    for term in base_terms:
+        extra = synonym_map.get(term, [])
+        for e in extra:
+            if e not in seen:
+                expanded.append(e)
+                seen.add(e)
+    return expanded
+
+
+# Luôn tối đa 3 ứng viên hiển thị / chờ chọn; nội dung file chỉ đọc 1 file / 1 lần gọi LLM.
+MAX_DOC_CANDIDATES = 3
+
+
+def _run_scored_search(
+    terms: list[str],
+    limit: int,
+) -> list[dict]:
+    if not terms:
+        return []
+    db_path = _db_path()
+    if not db_path.exists():
+        return []
+    try:
+        conn = sqlite3.connect(db_path)
+        conn.row_factory = sqlite3.Row
+    except Exception:
+        return []
+    try:
+        score_parts = []
+        params = []
+        for term in terms:
+            like = f"%{term}%"
+            score_parts.append(
+                "("
+                "CASE WHEN file_name_norm LIKE ? THEN 3 ELSE 0 END + "
+                "CASE WHEN title_norm LIKE ? THEN 2 ELSE 0 END + "
+                "CASE WHEN description_norm LIKE ? THEN 1 ELSE 0 END"
+                ")"
+            )
+            params.extend([like, like, like])
+
+        score_expr = " + ".join(score_parts)
+        sql = f"""
+        SELECT
+            file_name,
+            title,
+            description,
+            preview,
+            ({score_expr}) AS match_score
+        FROM knowledge_docs
+        WHERE ({score_expr}) > 0
+        ORDER BY match_score DESC, file_name ASC
+        LIMIT ?
+        """
+        query_params = params + params + [limit]
+        rows = conn.execute(sql, query_params).fetchall()
+        return [dict(r) for r in rows]
+    except Exception:
+        return []
+    finally:
+        try:
+            conn.close()
+        except Exception:
+            pass
+
+
+def _first_docs_in_db(limit: int) -> list[dict]:
+    db_path = _db_path()
+    if not db_path.exists():
+        return []
+    try:
+        conn = sqlite3.connect(db_path)
+        conn.row_factory = sqlite3.Row
+        rows = conn.execute(
+            """
+            SELECT file_name, title, description, preview, 0 AS match_score
+            FROM knowledge_docs
+            ORDER BY file_name ASC
+            LIMIT ?
+            """,
+            (limit,),
+        ).fetchall()
+        return [dict(r) for r in rows]
+    except Exception:
+        return []
+    finally:
+        try:
+            conn.close()
+        except Exception:
+            pass
+
+
+def _filename_to_description(file_name: str) -> str:
+    stem = Path(file_name).stem
+    text = stem.replace("_", " ").replace("-", " ")
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def _preview_from_content(content: str, max_len: int = 220) -> str:
+    one_line = " ".join(content.split())
+    return one_line[:max_len]
+
+
+def build_knowledge_index() -> None:
+    database_dir = _database_dir()
+    try:
+        database_dir.mkdir(parents=True, exist_ok=True)
+    except Exception:
+        return
+    if not database_dir.exists():
+        return
+
+    db_path = _db_path()
+    try:
+        conn = sqlite3.connect(db_path)
+    except Exception:
+        return
+    try:
+        conn.execute("DROP TABLE IF EXISTS knowledge_docs")
+        conn.execute(
+            """
+            CREATE TABLE knowledge_docs (
+                file_name TEXT PRIMARY KEY,
+                title TEXT NOT NULL,
+                description TEXT NOT NULL,
+                preview TEXT NOT NULL,
+                file_name_norm TEXT NOT NULL,
+                title_norm TEXT NOT NULL,
+                description_norm TEXT NOT NULL
+            )
+            """
+        )
+
+        txt_files = sorted(database_dir.glob("*.txt"))
+        for txt_file in txt_files:
+            if txt_file.name.lower() in {"huong_dan.txt", "danh_sach_tu_khoa_tim_kiem_dong_nghia.txt", "cach_thiet_lap_file_txt.txt"}:
+                continue
+
+            content = _safe_read(txt_file)
+            if not content:
+                continue
+
+            first_line = content.splitlines()[0].strip() if content.splitlines() else ""
+            title = first_line if first_line else _filename_to_description(txt_file.name)
+            description = _filename_to_description(txt_file.name)
+            preview = _preview_from_content(content)
+            file_name_norm = _normalize_vi(txt_file.name)
+            title_norm = _normalize_vi(title)
+            description_norm = _normalize_vi(description)
+
+            conn.execute(
+                """
+                INSERT INTO knowledge_docs (
+                    file_name, title, description, preview,
+                    file_name_norm, title_norm, description_norm
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    txt_file.name,
+                    title,
+                    description,
+                    preview,
+                    file_name_norm,
+                    title_norm,
+                    description_norm,
+                ),
+            )
+
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_docs_title_norm ON knowledge_docs(title_norm)")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_docs_desc_norm ON knowledge_docs(description_norm)")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_docs_file_norm ON knowledge_docs(file_name_norm)")
+
+        conn.commit()
+    except Exception:
+        try:
+            conn.rollback()
+        except Exception:
+            pass
+    finally:
+        try:
+            conn.close()
+        except Exception:
+            pass
+
+
+def search_knowledge_docs(query: str, limit: int | None = None) -> list[dict]:
+    """
+    Tra cứu SQL (chuẩn): từ khóa tối thiểu 2 ký tự sau normalize.
+    Trả về tối đa MAX_DOC_CANDIDATES (mặc định 3) — chỉ metadata, không đọc nội dung file.
+    """
+    cap = limit if limit is not None else MAX_DOC_CANDIDATES
+    cap = min(cap, MAX_DOC_CANDIDATES)
+
+    query_norm = _normalize_vi(query)
+    terms = [t.strip() for t in re.split(r"[,\s]+", query_norm) if len(t.strip()) >= 2]
+    if not terms:
+        return []
+    try:
+        synonym_map = _load_synonym_map()
+        terms = _expand_terms(terms[:8], synonym_map)[:20]
+    except Exception:
+        terms = terms[:20]
+
+    return _run_scored_search(terms, cap)
+
+
+def search_knowledge_docs_relaxed(query: str, limit: int | None = None) -> list[dict]:
+    """
+    Fallback gọn: từ khóa tối thiểu 1 ký tự (sau normalize), có synonym.
+    Dùng khi search_knowledge_docs không trả về dòng nào.
+    """
+    cap = limit if limit is not None else MAX_DOC_CANDIDATES
+    cap = min(cap, MAX_DOC_CANDIDATES)
+
+    query_norm = _normalize_vi(query)
+    terms = [t.strip() for t in re.split(r"[,\s]+", query_norm) if len(t.strip()) >= 1]
+    terms = [t for t in terms if re.match(r"^[a-z0-9._-]+$", t)]
+    if not terms:
+        return []
+    try:
+        synonym_map = _load_synonym_map()
+        terms = _expand_terms(terms[:12], synonym_map)[:25]
+    except Exception:
+        terms = terms[:25]
+
+    return _run_scored_search(terms, cap)
+
+
+def suggest_docs_fallback_titles(query: str, limit: int | None = None) -> tuple[list[dict], str]:
+    """
+    Khi strict + relaxed đều không khớp: trả về tối đa 3 bản ghi đầu trong DB (gợi ý chọn).
+    Trả về (danh_sach, nguon): nguon = 'guess' | 'relaxed' | 'strict' (dùng ở app để giải thích).
+    """
+    cap = limit if limit is not None else MAX_DOC_CANDIDATES
+    cap = min(cap, MAX_DOC_CANDIDATES)
+
+    strict = search_knowledge_docs(query, limit=cap)
+    if strict:
+        for d in strict:
+            d["pick_source"] = "strict"
+        return strict, "strict"
+
+    relaxed = search_knowledge_docs_relaxed(query, limit=cap)
+    if relaxed:
+        for d in relaxed:
+            d["pick_source"] = "relaxed"
+        return relaxed, "relaxed"
+
+    guess = _first_docs_in_db(cap)
+    for d in guess:
+        d["pick_source"] = "guess"
+    return guess, "guess"
+
+
+def load_doc_content(file_name: str) -> str:
+    """Chỉ đọc đúng một file trong database mỗi lần gọi (nội dung đầy đủ cho LLM)."""
+    path = _database_dir() / file_name
+    return _safe_read(path)
+
+
+--------------------------------------------------------------------------------
+📄 FILE: utils\llm_client.py
+--------------------------------------------------------------------------------
+# ---------------------------------------------------------
+# Internal module
+# ---------------------------------------------------------
+from groq import Groq
+import google.generativeai as genai
+from utils.config import (
+    GROQ_API_KEY,
+    GEMINI_API_KEY,
+    OPENAI_API_KEY,
+    LLM_PROVIDERS,
+    MODEL_PRIMARY,
+    MODEL_FALLBACK,
+    OPENAI_MODEL,
+    LLM_TIMEOUT_SECONDS,
+    LLM_MAX_OUTPUT_TOKENS,
+)
+
+class LLMClient:
+    def __init__(self):
+        if GROQ_API_KEY:
+            try:
+                self.groq_client = Groq(api_key=GROQ_API_KEY, timeout=LLM_TIMEOUT_SECONDS)
+            except TypeError:
+                self.groq_client = Groq(api_key=GROQ_API_KEY)
+        else:
+            self.groq_client = None
+        
+        if GEMINI_API_KEY:
+            genai.configure(api_key=GEMINI_API_KEY)
+            self.gemini_model = genai.GenerativeModel(MODEL_FALLBACK)
+        else:
+            self.gemini_model = None
+
+        # OpenAI client được import/lazy-init để app vẫn chạy nếu không dùng GPT.
+        self._openai_client = None
+
+    def ask_groq(self, messages):
+        if not self.groq_client:
+            raise Exception("Chưa cấu hình GROQ_API_KEY")
+            
+        try:
+            chat_completion = self.groq_client.chat.completions.create(
+                messages=messages,
+                model=MODEL_PRIMARY,
+                temperature=0.3,
+                max_tokens=LLM_MAX_OUTPUT_TOKENS,
+            )
+            return chat_completion.choices[0].message.content
+        except Exception as e:
+            raise Exception(f"Groq API Error: {str(e)}")
+
+    def ask_gemini(self, system_prompt, history, question):
+        if not self.gemini_model:
+            raise Exception("Chưa cấu hình GEMINI_API_KEY")
+            
+        try:
+            # Gemini xử lý lịch sử hơi khác Groq, tạo một chuỗi văn bản dài để dự phòng
+            prompt_text = f"System: {system_prompt}\n\n"
+            for msg in history:
+                role = "User" if msg["role"] == "user" else "Assistant"
+                prompt_text += f"{role}: {msg['content']}\n"
+            
+            prompt_text += f"User: {question}\nAssistant: "
+            
+            response = self.gemini_model.generate_content(
+                prompt_text,
+                generation_config={"max_output_tokens": LLM_MAX_OUTPUT_TOKENS},
+                request_options={"timeout": LLM_TIMEOUT_SECONDS},
+            )
+            return response.text
+        except Exception as e:
+            raise Exception(f"Gemini API Error: {str(e)}")
+
+    def _get_openai_client(self):
+        if self._openai_client is not None:
+            return self._openai_client
+        if not OPENAI_API_KEY:
+            raise Exception("Chưa cấu hình OPENAI_API_KEY")
+        try:
+            from openai import OpenAI
+        except Exception as e:
+            raise Exception(f"Thiếu thư viện openai (pip install openai). Chi tiết: {e}")
+        self._openai_client = OpenAI(api_key=OPENAI_API_KEY)
+        return self._openai_client
+
+    def ask_openai(self, system_prompt, history, question):
+        client = self._get_openai_client()
+        messages = [{"role": "system", "content": system_prompt}]
+        messages.extend(history)
+        messages.append({"role": "user", "content": question})
+        try:
+            resp = client.chat.completions.create(
+                model=OPENAI_MODEL,
+                messages=messages,
+                temperature=0.3,
+                max_tokens=LLM_MAX_OUTPUT_TOKENS,
+                timeout=LLM_TIMEOUT_SECONDS,
+            )
+            return resp.choices[0].message.content
+        except Exception as e:
+            raise Exception(f"OpenAI API Error: {str(e)}")
+
+    def ask(self, system_prompt, history, question):
+        """Giữ tương thích: chỉ trả về text."""
+        return self.ask_with_meta(system_prompt, history, question)["text"]
+
+    def ask_with_meta(self, system_prompt, history, question) -> dict:
+        """
+        Gửi yêu cầu theo thứ tự LLM_PROVIDERS.
+        API nào lỗi / rate-limit / vượt quota sẽ tự thử API tiếp theo.
+        """
+        last_err = None
+        providers = LLM_PROVIDERS or ["groq", "gemini"]
+
+        for p in providers:
+            try:
+                if p == "groq":
+                    messages = [{"role": "system", "content": system_prompt}]
+                    messages.extend(history)
+                    messages.append({"role": "user", "content": question})
+                    return {"text": self.ask_groq(messages), "provider": "groq", "model": MODEL_PRIMARY}
+                if p == "gemini":
+                    return {"text": self.ask_gemini(system_prompt, history, question), "provider": "gemini", "model": MODEL_FALLBACK}
+                if p in ("openai", "gpt", "chatgpt"):
+                    return {"text": self.ask_openai(system_prompt, history, question), "provider": "openai", "model": OPENAI_MODEL}
+                last_err = Exception(f"Provider không hỗ trợ: {p}")
+            except Exception as e:
+                last_err = e
+                print(f"Provider {p} failed: {e}")
+                continue
+
+        raise Exception(f"Tất cả API đều lỗi. Lỗi cuối: {last_err}")
+
+
+--------------------------------------------------------------------------------
+📄 FILE: utils\obf_text.py
+--------------------------------------------------------------------------------
+import base64
+
+
+def _k() -> bytes:
+    # Key is derived and split to avoid obvious plain-text edits.
+    a = b"k9Qp"
+    b = b"#7!aZ"
+    return a + b
+
+
+def _xor(data: bytes, key: bytes) -> bytes:
+    return bytes([data[i] ^ key[i % len(key)] for i in range(len(data))])
+
+
+def reveal(parts: list[str]) -> str:
+    """
+    Reconstruct an obfuscated UTF-8 string from base64 chunks.
+    This is not cryptographic protection; it is intentional obfuscation.
+    """
+    blob = base64.b64decode("".join(parts).encode("ascii"))
+    plain = _xor(blob, _k())
+    return plain.decode("utf-8")
+
+
+
+--------------------------------------------------------------------------------
+📄 FILE: utils\prompt_loader.py
+--------------------------------------------------------------------------------
+# ---------------------------------------------------------
+# Internal module
+# ---------------------------------------------------------
+import os
+from pathlib import Path
+
+# Khi thiếu hoặc lỗi file prompts — app vẫn chạy, LLM trả lời theo kiến thức chung.
+_DEFAULT_SYSTEM_PROMPT = (
+    "Bạn là trợ lý AI thân thiện. Trả lời ngắn gọn, rõ ràng, xưng \"Tôi\" và \"Bạn\". "
+    "Nếu không có tài liệu kiến thức cấu hình kèm theo, hãy trả lời theo kiến thức chung của bạn "
+    "và có thể nói rõ thông tin không đến từ tài liệu cục bộ."
+)
+_DEFAULT_GREETING = "Xin chào! Tôi là AI Agent. Bạn cần hỗ trợ gì hôm nay?"
+_DEFAULT_FALLBACK = "Hệ thống đang gặp sự cố. Vui lòng thử lại sau."
+
+
+def _load_text(path: Path) -> str:
+    if not path.exists():
+        return ""
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return f.read()
+    except Exception:
+        return ""
+
+def _parse_sections(raw: str) -> dict:
+    """
+    Parse file tổng hợp dạng:
+    ### filename.txt
+    <content>
+    """
+    sections = {}
+    current = None
+    buf = []
+    for line in raw.splitlines():
+        if line.startswith("### "):
+            if current is not None:
+                sections[current] = "\n".join(buf).strip()
+            current = line[4:].strip()
+            buf = []
+        else:
+            buf.append(line)
+    if current is not None:
+        sections[current] = "\n".join(buf).strip()
+    return sections
+
+def load_prompt(filename):
+    """Đọc prompt theo filename; ưu tiên prompts/prompts.txt để tiết kiệm token."""
+    prompts_dir = Path("prompts")
+
+    combined_path = prompts_dir / "prompts.txt"
+    if combined_path.exists():
+        raw = _load_text(combined_path)
+        try:
+            sections = _parse_sections(raw)
+            if filename in sections:
+                return sections[filename].strip()
+        except Exception:
+            pass
+
+    prompt_path = prompts_dir / filename
+    text = _load_text(prompt_path)
+    return text.strip() if text else ""
+
+def get_system_prompt():
+    text = load_prompt("system_prompt.txt")
+    return text if text else _DEFAULT_SYSTEM_PROMPT
+
+def get_greeting():
+    text = load_prompt("greeting.txt")
+    return text if text else _DEFAULT_GREETING
+
+def get_fallback_prompt():
+    text = load_prompt("fallback_prompt.txt")
+    return text if text else _DEFAULT_FALLBACK
+
+def get_branding_lines():
+    """
+    Trả về 2 dòng branding (title, message) từ prompts/ten_thuong_hieu.txt.
+    Chỉ lấy đúng 2 dòng đầu; các dòng ghi chú phía dưới sẽ bị bỏ qua.
+    """
+    raw = load_prompt("ten_thuong_hieu.txt")
+    if not raw:
+        return "", ""
+
+    lines = [ln.strip() for ln in raw.splitlines() if ln.strip()]
+    if len(lines) == 1:
+        return lines[0], ""
+    return lines[0], lines[1]
+
+
+--------------------------------------------------------------------------------
+📄 FILE: utils\ui_loader.py
+--------------------------------------------------------------------------------
+# ---------------------------------------------------------
+# UI loader (không nạp vào system prompt)
+# ---------------------------------------------------------
+from pathlib import Path
+
+
+def get_ui_branding_lines():
+    """
+    Đọc 2 dòng (title, message) từ ui/branding.txt để hiển thị trên giao diện.
+    File này KHÔNG thuộc prompts/knowledge, tránh bị AI học theo và lặp lại.
+    """
+    path = Path("ui") / "branding.txt"
+    if not path.exists():
+        return "", ""
+
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            raw = f.read()
+    except Exception:
+        return "", ""
+
+    lines = [ln.strip() for ln in raw.splitlines() if ln.strip()]
+    if not lines:
+        return "", ""
+    if len(lines) == 1:
+        return lines[0], ""
+    return lines[0], lines[1]
+
+

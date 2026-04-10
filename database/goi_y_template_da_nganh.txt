@@ -1,0 +1,17 @@
+Gợi ý template đa ngành & high-conversion (bán / nhân bản nhanh)
+
+VÌ SAO KHÔNG NHỒI HẾT VÀO DATABASE?
+- Thư mục database/ được app đánh chỉ mục tra cứu SQL: nếu nhồi cả chục file mẫu spa/BĐS/… sẽ lẫn với tài liệu triển khai Streamlit và làm gợi ý file kém sạch.
+- Bộ mẫu ngành là tài liệu “copy–sửa–dán”, không phải quy trình chạy app.
+
+NÊN XEM Ở ĐÂU?
+- Thư mục: templates/ (mỗi ngành 4 file: agent_config, knowledge, prompts, branding).
+- Hướng dẫn copy từng bước: templates/_huong_dan_su_dung.txt
+- Bản tối ưu chốt lead/đặt lịch: templates/high_conversion/ (+ file flow theo ngành trong templates/high_conversion/flows/)
+
+CÁCH DÙNG SIÊU NGẮN
+1) Chọn ngành (vd: templates/spa/).
+2) Copy 4 file vào đúng vị trí gốc repo: agent_config.txt, knowledge/knowledge.txt, prompts/prompts.txt, ui/branding.txt.
+3) Sửa nội dung theo business → Commit → Push.
+
+Chi tiết và gói high-conversion: mở templates/_huong_dan_su_dung.txt.

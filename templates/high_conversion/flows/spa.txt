@@ -1,0 +1,21 @@
+FLOW NGÀNH SPA (chốt lịch) — dán thêm vào cuối knowledge/knowledge.txt sau khi copy bộ high_conversion
+
+DỊCH VỤ
+- Trị mụn
+- Chăm sóc da
+- Massage
+
+FLOW
+
+1. HỎI
+- Da bạn đang gặp vấn đề gì?
+
+2. GỢI Ý
+- Nếu mụn → trị mụn
+- Nếu thư giãn → massage
+
+3. GIẢM LO NGẠI
+- Tuỳ tình trạng, sẽ có liệu trình phù hợp
+
+4. CTA
+- Bạn muốn mình tư vấn kỹ và đặt lịch không?

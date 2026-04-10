@@ -1,0 +1,47 @@
+CẤU HÌNH AI AGENT — TÓM TẮT NHANH (đọc ~1 phút)
+
+Lưu ý: `app.py` chỉ điều khiển giao diện và đọc file cấu hình — **không** ghi cứng vai trò AI trong code.
+
+--- ĐỔI VAI TRÒ / TÍNH CÁCH AI AGENT — SỬA FILE NÀO? ---
+
+Bắt buộc (ảnh hưởng trực tiếp tới cách AI trả lời trên app):
+  • prompts/prompts.txt  → khối ### system_prompt.txt (vai trò, luật), ### greeting.txt, tùy chọn ### fallback_prompt.txt
+  • knowledge/knowledge.txt  → nội dung nền AI luôn “mang theo” mỗi lần chat
+
+Nên chỉnh cùng lúc (nhất quán giao diện & thông điệp sản phẩm):
+  • ui/branding.txt  → tiêu đề + dòng phụ trên màn hình (KHÔNG vào prompt AI)
+  • prompts/prompts.txt  → khối ### ten_thuong_hieu.txt (nếu bạn dùng nó ở đâu đó; app mẫu hiển thị branding từ ui/branding.txt)
+
+Nếu vai trò mới cần quy trình / tài liệu dài:
+  • database/*.txt  → thêm hoặc sửa file; hỏi trong chat kiểu “tra cứu tài liệu …”
+  • database/danh_sach_tu_khoa_tim_kiem_dong_nghia.txt  → thêm từ đồng nghĩa cho từ khóa mới
+  • Nhân bản bộ code làm AI Agent / repo riêng: đọc `knowledge/knowledge.txt` (tóm tắt); tra cứu chi tiết `database/nhan_ban_bo_code_cho_ai_agent_rieng.txt`
+
+Không bắt buộc cho đổi vai trò AI (đọc người, không tự nạp vào LLM):
+  • docs/*.md  → hướng dẫn Markdown trên GitHub/IDE; xem docs/README.md (thiếu/xóa cả thư mục docs vẫn không làm vỡ app)
+  • docs/huong_dan_dung_chatgpt.md  → prompt mẫu dùng ChatGPT soạn/chỉnh tài liệu, đồng bộ knowledge/database
+  • README.md  → giới thiệu repo, bước deploy No-Code
+
+Sau khi sửa: Commit & Push (GitHub Desktop).
+
+--- CẤU HÌNH CƠ BẢN (như cũ) ---
+
+1) Chỉnh AI nói gì, chào thế nào
+   → Mở prompts/prompts.txt (các khối ### system_prompt.txt, greeting.txt, ...).
+
+2) Cho AI “học” nội dung luôn có trong đầu
+   → Mở knowledge/knowledge.txt (hoặc nhiều file .txt trong knowledge/ tùy code đang dùng).
+
+3) Tài liệu tra cứu theo từ khóa (chỉ mở 1 file khi bạn chọn — tiết kiệm token)
+   → Thư mục database/: thêm file .txt theo chủ đề; từ đồng nghĩa ở
+     database/danh_sach_tu_khoa_tim_kiem_dong_nghia.txt
+   → Chi tiết: database/huong_dan.txt
+
+4) Chữ trên màn hình (không đưa vào AI)
+   → ui/branding.txt
+
+5) Sau khi sửa file: Commit & Push (GitHub Desktop) để bản deploy Streamlit cập nhật.
+
+Tra cứu trong app: hỏi chủ đề trong `database/` (tối đa 3 gợi ý, chọn 1 file để xem chi tiết).
+
+Khóa học đầy đủ: https://ledacchien.com
