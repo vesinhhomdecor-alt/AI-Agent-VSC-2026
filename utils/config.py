@@ -43,13 +43,31 @@ GROQ_API_KEY = get_config("GROQ_API_KEY")
 GEMINI_API_KEY = get_config("GEMINI_API_KEY")
 OPENAI_API_KEY = get_config("OPENAI_API_KEY")
 
-# Thứ tự ưu tiên gọi LLM (từ trên xuống). API nào lỗi/quá quota sẽ tự chuyển xuống API tiếp theo.
-# Ví dụ: "groq,gemini" hoặc "groq,openai,gemini"
-LLM_PROVIDERS = [p.lower() for p in get_config_list("LLM_PROVIDERS", "groq,gemini")]
+# Thứ tự provider: chỉ từ Secrets/ENV (không hardcode tên model trong code).
+# Nếu không khai báo LLM_PROVIDERS: tự suy từ API key đã có (groq -> openai -> gemini).
+_raw_providers = [p.lower() for p in get_config_list("LLM_PROVIDERS")]
+if _raw_providers:
+    LLM_PROVIDERS = _raw_providers
+else:
+    LLM_PROVIDERS = []
+    if GROQ_API_KEY:
+        LLM_PROVIDERS.append("groq")
+    if OPENAI_API_KEY:
+        LLM_PROVIDERS.append("openai")
+    if GEMINI_API_KEY:
+        LLM_PROVIDERS.append("gemini")
 
-MODEL_PRIMARY = get_config("MODEL_PRIMARY", "llama3-8b-8192") # default model name
-MODEL_FALLBACK = get_config("MODEL_FALLBACK", "gemini-1.5-flash") # default model name
-OPENAI_MODEL = get_config("OPENAI_MODEL", "gpt-4o-mini")
+# Tên model do bạn khai báo — không có giá trị mặc định trong Python.
+def _strip_model(val):
+    if val is None:
+        return None
+    s = str(val).strip()
+    return s if s else None
+
+
+MODEL_PRIMARY = _strip_model(get_config("MODEL_PRIMARY"))
+MODEL_FALLBACK = _strip_model(get_config("MODEL_FALLBACK")) or _strip_model(get_config("GEMINI_MODEL"))
+OPENAI_MODEL = _strip_model(get_config("OPENAI_MODEL"))
 
 # Timeout/output là trade-off giữa tốc độ và độ ổn định.
 # Mặc định để "dễ chạy" (ít lỗi deadline) hơn là ép nhanh.

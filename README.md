@@ -1,4 +1,4 @@
-Học viên.
+CHIEN AI 2026
 
 ## 🚀 BẠN MUỐN LÀM GÌ?
 

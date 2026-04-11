@@ -15,6 +15,21 @@ from utils.config import (
     LLM_MAX_OUTPUT_TOKENS,
 )
 
+
+def _api_chat_history(history: list) -> list[dict]:
+    """Groq/OpenAI chỉ nhận role + content; bỏ metadata app (vd: provider)."""
+    out = []
+    for m in history or []:
+        if not isinstance(m, dict):
+            continue
+        role = m.get("role")
+        content = m.get("content")
+        if role not in ("user", "assistant", "system") or content is None:
+            continue
+        out.append({"role": role, "content": str(content)})
+    return out
+
+
 class LLMClient:
     def __init__(self):
         if GROQ_API_KEY:
@@ -25,7 +40,7 @@ class LLMClient:
         else:
             self.groq_client = None
         
-        if GEMINI_API_KEY:
+        if GEMINI_API_KEY and MODEL_FALLBACK:
             genai.configure(api_key=GEMINI_API_KEY)
             self.gemini_model = genai.GenerativeModel(MODEL_FALLBACK)
         else:
@@ -37,7 +52,11 @@ class LLMClient:
     def ask_groq(self, messages):
         if not self.groq_client:
             raise Exception("Chưa cấu hình GROQ_API_KEY")
-            
+        if not MODEL_PRIMARY:
+            raise Exception(
+                "Chưa cấu hình MODEL_PRIMARY trong Secrets/.env (tên model Groq, xem docs Groq)."
+            )
+
         try:
             chat_completion = self.groq_client.chat.completions.create(
                 messages=messages,
@@ -50,13 +69,19 @@ class LLMClient:
             raise Exception(f"Groq API Error: {str(e)}")
 
     def ask_gemini(self, system_prompt, history, question):
-        if not self.gemini_model:
+        if not GEMINI_API_KEY:
             raise Exception("Chưa cấu hình GEMINI_API_KEY")
+        if not MODEL_FALLBACK:
+            raise Exception(
+                "Chưa cấu hình MODEL_FALLBACK hoặc GEMINI_MODEL trong Secrets/.env (tên model Gemini)."
+            )
+        if not self.gemini_model:
+            raise Exception("Không khởi tạo được Gemini (kiểm tra GEMINI_API_KEY và tên model).")
             
         try:
             # Gemini xử lý lịch sử hơi khác Groq, tạo một chuỗi văn bản dài để dự phòng
             prompt_text = f"System: {system_prompt}\n\n"
-            for msg in history:
+            for msg in _api_chat_history(history):
                 role = "User" if msg["role"] == "user" else "Assistant"
                 prompt_text += f"{role}: {msg['content']}\n"
             
@@ -84,9 +109,13 @@ class LLMClient:
         return self._openai_client
 
     def ask_openai(self, system_prompt, history, question):
+        if not OPENAI_MODEL:
+            raise Exception(
+                "Chưa cấu hình OPENAI_MODEL trong Secrets/.env (tên model OpenAI)."
+            )
         client = self._get_openai_client()
         messages = [{"role": "system", "content": system_prompt}]
-        messages.extend(history)
+        messages.extend(_api_chat_history(history))
         messages.append({"role": "user", "content": question})
         try:
             resp = client.chat.completions.create(
@@ -110,13 +139,24 @@ class LLMClient:
         API nào lỗi / rate-limit / vượt quota sẽ tự thử API tiếp theo.
         """
         last_err = None
-        providers = LLM_PROVIDERS or ["groq", "gemini"]
+        providers = LLM_PROVIDERS
+        if not providers:
+            raise Exception(
+                "Chưa cấu hình LLM_PROVIDERS và không có API key nào (GROQ / OPENAI / GEMINI)."
+            )
 
         for p in providers:
+            # Bỏ qua provider chưa cấu hình key — chỉ cần 1 API trong LLM_PROVIDERS là app vẫn chạy.
+            if p == "groq" and not self.groq_client:
+                continue
+            if p == "gemini" and not self.gemini_model:
+                continue
+            if p in ("openai", "gpt", "chatgpt") and not OPENAI_API_KEY:
+                continue
             try:
                 if p == "groq":
                     messages = [{"role": "system", "content": system_prompt}]
-                    messages.extend(history)
+                    messages.extend(_api_chat_history(history))
                     messages.append({"role": "user", "content": question})
                     return {"text": self.ask_groq(messages), "provider": "groq", "model": MODEL_PRIMARY}
                 if p == "gemini":
@@ -129,4 +169,9 @@ class LLMClient:
                 print(f"Provider {p} failed: {e}")
                 continue
 
-        raise Exception(f"Tất cả API đều lỗi. Lỗi cuối: {last_err}")
+        if last_err is not None:
+            raise Exception(f"Tất cả API đều lỗi. Lỗi cuối: {last_err}")
+        raise Exception(
+            "Không có provider nào trong LLM_PROVIDERS được cấu hình key hợp lệ "
+            "(GROQ_API_KEY / OPENAI_API_KEY / GEMINI_API_KEY)."
+        )
