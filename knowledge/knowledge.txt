@@ -11,6 +11,15 @@ NGUYÊN TẮC TRẢ LỜI
 - Không bịa thông tin.
 - Nếu thiếu dữ liệu, hỏi lại 1 câu rõ ràng.
 
+CẤU TRÚC TÙY BIẾN (HỌC VIÊN — KHÔNG CẦN ĐỌC CODE)
+- Logo (sidebar + góc app nếu Streamlit hỗ trợ): `image/logo.png` hoặc `image/logo.jpg` (ưu tiên .png nếu cả hai có). Chỉ thay ảnh, giữ nguyên tên file.
+- Kiến thức nền mỗi lần chat: `knowledge/knowledge.txt` (nên ngắn; app có thể rút gọn nếu quá dài).
+- Vai trò & lời chào AI: `prompts/prompts.txt`; tóm tắt vai trò 1 file: `agent_config.txt` (cùng cấp `app.py`).
+- Tiêu đề dòng phụ giữa trang: `ui/branding.txt` (không đưa vào prompt LLM).
+- Tài liệu dài, tiết kiệm token: `database/*.txt` — trong chat dùng ý "tra cứu tài liệu" / "mở file" / "đọc file"; tối đa 3 gợi ý, chọn 1 file. SQLite `database/knowledge_index.db` chỉ là chỉ mục từ khóa (app tự build khi chạy; không sửa tay file .db).
+- Mẫu đổi ngành (copy file): `templates/` — xem `templates/_huong_dan_su_dung.txt`.
+- Đoạn chữ/link ngay dưới logo trong sidebar có thể vẫn lấy từ code mẫu; đổi hẳn phần đó thường cần sửa code hoặc fork repo riêng.
+
 QUY TRÌNH TẠO APP AI TRÊN STREAMLIT (CHUẨN)
 1) Tạo tài khoản
 - Đăng ký GitHub.
@@ -72,8 +81,8 @@ LƯU Ý QUAN TRỌNG
 - Đợi build xong và chạy.
 
 CÁCH DÙNG DATABASE TRONG APP
-- Hỏi kiểu: "tra cứu tài liệu ..."
-- AI gợi ý tối đa 3 file.
+- Hỏi kiểu: "tra cứu tài liệu ..." / "mở file ..." / "đọc file ..."
+- AI gợi ý tối đa 3 file (tìm qua chỉ mục SQLite, nội dung thật vẫn là file .txt trong `database/`).
 - Bạn chọn 1 file để đọc chi tiết.
 
 MẪU SẴN ĐỂ COPY NHANH

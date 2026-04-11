@@ -40,6 +40,9 @@ Sau khi sửa: Commit & Push (GitHub Desktop).
 4) Chữ trên màn hình (không đưa vào AI)
    → ui/branding.txt
 
+4b) Logo sidebar (và logo góc app nếu có)
+   → Thư mục image/: đặt `logo.png` hoặc `logo.jpg` (ưu tiên .png). Thay ảnh mới nhưng giữ nguyên tên file.
+
 5) Sau khi sửa file: Commit & Push (GitHub Desktop) để bản deploy Streamlit cập nhật.
 
 Tra cứu trong app: hỏi chủ đề trong `database/` (tối đa 3 gợi ý, chọn 1 file để xem chi tiết).

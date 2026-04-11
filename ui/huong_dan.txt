@@ -1,5 +1,6 @@
 TÓM TẮT (20 giây)
 - Chỉ cần sửa `branding.txt`: dòng 1 = tiêu đề, dòng 2 = mô tả (không đưa vào prompt AI).
+- Logo (sidebar): không nằm trong `ui/` — thay file `image/logo.png` hoặc `image/logo.jpg` (giữ tên).
 
 ---
 
