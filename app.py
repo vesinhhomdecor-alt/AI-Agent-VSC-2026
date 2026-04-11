@@ -1,5 +1,8 @@
+import time
+
 import streamlit as st
-from utils.llm_client import LLMClient
+from utils.config import LLM_PROVIDERS, OPENAI_API_KEY
+from utils.llm_client import LLMClient, provider_cooldown_key
 from utils.knowledge_loader import load_all_knowledge
 from utils.knowledge_sql import (
     MAX_DOC_CANDIDATES,
@@ -295,6 +298,58 @@ def get_llm():
 
 llm_client = get_llm()
 
+
+def _provider_slot_ready(p: str, llm: LLMClient) -> bool:
+    p = str(p).strip().lower()
+    if p == "groq":
+        return llm.groq_client is not None
+    if p == "gemini":
+        return llm.gemini_model is not None
+    if p in ("openai", "gpt", "chatgpt"):
+        return bool(OPENAI_API_KEY)
+    return False
+
+
+def _provider_slot_enabled(p: str, llm: LLMClient, cooldown: dict) -> bool:
+    if not _provider_slot_ready(p, llm):
+        return False
+    ck = provider_cooldown_key(p)
+    return float(cooldown.get(ck, 0) or 0) <= time.time()
+
+
+def _sidebar_provider_slot_count() -> int:
+    return min(3, len(LLM_PROVIDERS))
+
+
+def _sync_preferred_provider_index(llm: LLMClient) -> None:
+    provs = LLM_PROVIDERS
+    if not provs:
+        return
+    cd = st.session_state.llm_provider_cooldown_until
+    n = _sidebar_provider_slot_count()
+    idx = int(st.session_state.setdefault("llm_preferred_start_index", 0))
+    idx = max(0, min(idx, n - 1))
+    if _provider_slot_enabled(provs[idx], llm, cd):
+        st.session_state.llm_preferred_start_index = idx
+        return
+    for j in range(n):
+        if _provider_slot_enabled(provs[j], llm, cd):
+            st.session_state.llm_preferred_start_index = j
+            return
+    st.session_state.llm_preferred_start_index = idx
+
+
+def _rotated_llm_provider_order() -> list[str]:
+    full = list(LLM_PROVIDERS)
+    if not full:
+        return []
+    _sync_preferred_provider_index(llm_client)
+    idx = int(st.session_state.llm_preferred_start_index)
+    n = _sidebar_provider_slot_count()
+    idx = max(0, min(idx, n - 1))
+    return full[idx:] + full[:idx]
+
+
 # -- Quản lý State Lịch sử Trò chuyện --
 if "messages" not in st.session_state:
     st.session_state.messages = []
@@ -303,6 +358,37 @@ if "messages" not in st.session_state:
         st.session_state.messages.append({"role": "assistant", "content": greeting, "provider": "app"})
 if "pending_docs" not in st.session_state:
     st.session_state.pending_docs = []
+if "llm_provider_cooldown_until" not in st.session_state:
+    # groq / openai / gemini -> unix time hết cooldown (quota tạm hồi)
+    st.session_state.llm_provider_cooldown_until = {}
+if "llm_preferred_start_index" not in st.session_state:
+    st.session_state.llm_preferred_start_index = 0
+
+_sync_preferred_provider_index(llm_client)
+
+# -- Sidebar: ưu tiên API (tối đa 3 bước đầu của LLM_PROVIDERS) --
+st.sidebar.markdown("---")
+st.sidebar.caption("Ưu tiên API — thứ tự fallback vẫn xoay vòng đầy đủ trong Secrets.")
+_slots = _sidebar_provider_slot_count()
+if _slots > 0:
+    _cols = st.sidebar.columns(_slots)
+    _cd = st.session_state.llm_provider_cooldown_until
+    for _i in range(_slots):
+        _p = LLM_PROVIDERS[_i]
+        _en = _provider_slot_enabled(_p, llm_client, _cd)
+        _lbl = f"{_i + 1}. {_p}"
+        with _cols[_i]:
+            if st.button(
+                _lbl,
+                key=f"llm_pick_{_i}",
+                disabled=not _en,
+                type="primary" if st.session_state.llm_preferred_start_index == _i else "secondary",
+                use_container_width=True,
+            ):
+                st.session_state.llm_preferred_start_index = _i
+                st.rerun()
+else:
+    st.sidebar.caption("(Chưa có LLM_PROVIDERS / API key.)")
 
 # -- Hiển thị Lịch sử Trò chuyện --
 for msg in st.session_state.messages:
@@ -370,6 +456,8 @@ if prompt := st.chat_input("Hỏi tôi bất cứ điều gì..."):
                             system_prompt=focused_prompt,
                             history=history,
                             question=prompt,
+                            provider_cooldown_until=st.session_state.llm_provider_cooldown_until,
+                            provider_order=_rotated_llm_provider_order(),
                         )
                         response = meta["text"]
                         st.session_state.pending_docs = []
@@ -418,6 +506,8 @@ if prompt := st.chat_input("Hỏi tôi bất cứ điều gì..."):
                                 system_prompt=full_system_prompt,
                                 history=history,
                                 question=prompt,
+                                provider_cooldown_until=st.session_state.llm_provider_cooldown_until,
+                                provider_order=_rotated_llm_provider_order(),
                             )
                             response = meta["text"]
                             st.markdown(response)
@@ -429,6 +519,8 @@ if prompt := st.chat_input("Hỏi tôi bất cứ điều gì..."):
                             system_prompt=full_system_prompt,
                             history=history,
                             question=prompt,
+                            provider_cooldown_until=st.session_state.llm_provider_cooldown_until,
+                            provider_order=_rotated_llm_provider_order(),
                         )
                         response = meta["text"]
                         st.markdown(response)

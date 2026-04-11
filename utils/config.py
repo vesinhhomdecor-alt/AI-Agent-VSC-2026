@@ -73,3 +73,5 @@ OPENAI_MODEL = _strip_model(get_config("OPENAI_MODEL"))
 # Mặc định để "dễ chạy" (ít lỗi deadline) hơn là ép nhanh.
 LLM_TIMEOUT_SECONDS = int(get_config("LLM_TIMEOUT_SECONDS", "60"))
 LLM_MAX_OUTPUT_TOKENS = int(get_config("LLM_MAX_OUTPUT_TOKENS", "1024"))
+# Sau lỗi quota/rate-limit: tạm không gọi provider đó (giây); hết hạn sẽ thử lại từ đầu danh sách như bình thường.
+LLM_PROVIDER_COOLDOWN_SECONDS = int(get_config("LLM_PROVIDER_COOLDOWN_SECONDS", "60"))

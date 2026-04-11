@@ -1,6 +1,8 @@
 # ---------------------------------------------------------
 # Internal module
 # ---------------------------------------------------------
+import time
+
 from groq import Groq
 import google.generativeai as genai
 from utils.config import (
@@ -13,7 +15,38 @@ from utils.config import (
     OPENAI_MODEL,
     LLM_TIMEOUT_SECONDS,
     LLM_MAX_OUTPUT_TOKENS,
+    LLM_PROVIDER_COOLDOWN_SECONDS,
 )
+
+
+def _cooldown_key(p: str) -> str:
+    if p in ("openai", "gpt", "chatgpt"):
+        return "openai"
+    return p
+
+
+def provider_cooldown_key(p: str) -> str:
+    """Dùng chung với session cooldown dict (groq / openai / gemini)."""
+    return _cooldown_key(str(p).strip().lower())
+
+
+def _is_quota_or_rate_error(e: Exception) -> bool:
+    """Lỗi có thể hết sau vài phút — dùng cooldown thay vì gọi lại liên tục."""
+    t = str(e).lower()
+    if "api_key_invalid" in t or "invalid api key" in t or "incorrect api key" in t:
+        return False
+    markers = (
+        "429",
+        "quota",
+        "rate limit",
+        "rate_limit",
+        "too many requests",
+        "resource_exhausted",
+        "overloaded",
+        "deadline expired",
+        "503",
+    )
+    return any(m in t for m in markers)
 
 
 def _api_chat_history(history: list) -> list[dict]:
@@ -133,17 +166,28 @@ class LLMClient:
         """Giữ tương thích: chỉ trả về text."""
         return self.ask_with_meta(system_prompt, history, question)["text"]
 
-    def ask_with_meta(self, system_prompt, history, question) -> dict:
+    def ask_with_meta(
+        self,
+        system_prompt,
+        history,
+        question,
+        provider_cooldown_until: dict | None = None,
+        *,
+        _ignore_cooldown: bool = False,
+        provider_order: list[str] | None = None,
+    ) -> dict:
         """
-        Gửi yêu cầu theo thứ tự LLM_PROVIDERS.
-        API nào lỗi / rate-limit / vượt quota sẽ tự thử API tiếp theo.
+        Gửi yêu cầu theo thứ tự provider (mặc định LLM_PROVIDERS).
+        provider_order: xoay vòng ưu tiên (vd bắt đầu từ nút sidebar) — fallback vẫn theo danh sách đó.
         """
         last_err = None
-        providers = LLM_PROVIDERS
+        providers = list(provider_order) if provider_order is not None else list(LLM_PROVIDERS)
         if not providers:
             raise Exception(
                 "Chưa cấu hình LLM_PROVIDERS và không có API key nào (GROQ / OPENAI / GEMINI)."
             )
+        now = time.time()
+        tried_any_call = False
 
         for p in providers:
             # Bỏ qua provider chưa cấu hình key — chỉ cần 1 API trong LLM_PROVIDERS là app vẫn chạy.
@@ -153,21 +197,71 @@ class LLMClient:
                 continue
             if p in ("openai", "gpt", "chatgpt") and not OPENAI_API_KEY:
                 continue
+            ck = _cooldown_key(p)
+            if (
+                not _ignore_cooldown
+                and provider_cooldown_until is not None
+            ):
+                until = float(provider_cooldown_until.get(ck, 0) or 0)
+                if until > now:
+                    continue
+            tried_any_call = True
             try:
                 if p == "groq":
                     messages = [{"role": "system", "content": system_prompt}]
                     messages.extend(_api_chat_history(history))
                     messages.append({"role": "user", "content": question})
-                    return {"text": self.ask_groq(messages), "provider": "groq", "model": MODEL_PRIMARY}
-                if p == "gemini":
-                    return {"text": self.ask_gemini(system_prompt, history, question), "provider": "gemini", "model": MODEL_FALLBACK}
-                if p in ("openai", "gpt", "chatgpt"):
-                    return {"text": self.ask_openai(system_prompt, history, question), "provider": "openai", "model": OPENAI_MODEL}
-                last_err = Exception(f"Provider không hỗ trợ: {p}")
+                    out = {"text": self.ask_groq(messages), "provider": "groq", "model": MODEL_PRIMARY}
+                elif p == "gemini":
+                    out = {
+                        "text": self.ask_gemini(system_prompt, history, question),
+                        "provider": "gemini",
+                        "model": MODEL_FALLBACK,
+                    }
+                elif p in ("openai", "gpt", "chatgpt"):
+                    out = {
+                        "text": self.ask_openai(system_prompt, history, question),
+                        "provider": "openai",
+                        "model": OPENAI_MODEL,
+                    }
+                else:
+                    last_err = Exception(f"Provider không hỗ trợ: {p}")
+                    continue
+                if provider_cooldown_until is not None:
+                    provider_cooldown_until.pop(ck, None)
+                return out
             except Exception as e:
                 last_err = e
                 print(f"Provider {p} failed: {e}")
+                if (
+                    provider_cooldown_until is not None
+                    and _is_quota_or_rate_error(e)
+                    and LLM_PROVIDER_COOLDOWN_SECONDS > 0
+                ):
+                    provider_cooldown_until[ck] = now + LLM_PROVIDER_COOLDOWN_SECONDS
                 continue
+
+        # Có provider đã cấu hình nhưng đều đang cooldown → thử 1 vòng bỏ cooldown (tránh kẹt im lặng).
+        has_ready = any(
+            (p == "groq" and self.groq_client)
+            or (p == "gemini" and self.gemini_model)
+            or (p in ("openai", "gpt", "chatgpt") and OPENAI_API_KEY)
+            for p in providers
+        )
+        if (
+            not tried_any_call
+            and not _ignore_cooldown
+            and provider_cooldown_until is not None
+            and has_ready
+        ):
+            return self.ask_with_meta(
+                system_prompt,
+                history,
+                question,
+                provider_cooldown_until,
+                _ignore_cooldown=True,
+                provider_order=providers,
+            )
 
         if last_err is not None:
             raise Exception(f"Tất cả API đều lỗi. Lỗi cuối: {last_err}")
